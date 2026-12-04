@@ -9,6 +9,7 @@ if(sc){for(let fr=0;fr/30<sc[sc.length-1][2];fr++){const t=fr/30;await pg.evalua
   const F=window.__first||(window.__first={}),L=window.__last||(window.__last={}),O=window.__ov||(window.__ov={}),vis=el=>el&&+getComputedStyle(el).opacity>.5;
   SC.forEach((s,si)=>{if(t<s.t0||t>=s.t1)return;const kids=[...document.querySelectorAll(`#s${si} > [id]`)];
    kids.forEach(el=>{if(vis(el)){if(!(el.id in F))F[el.id]=t;L[el.id]=t}}); // first / last time each scene element is >50% opaque
+   if(window.PF)[...kids,$('cap')].forEach(el=>{if(!vis(el))return;const b=el.getBoundingClientRect().bottom;if(b>PF.altSinir+8)O[`sahne ${si} (${s.type}): ${el.id==='cap'?'alt yazi':el.id.split('_')[1]} platform alt guvenli siniri asiyor (${Math.round(b)}>${PF.altSinir} px, ${PF.ad})`]??=t.toFixed(1)}); // shortcut: bottom edge only; right-side buttons not checked
    const near=[...kids.filter(e=>/_(rb|k\d+)$/.test(e.id)).map(e=>e.id.endsWith('_rb')?[e,$(e.id.slice(0,-1)+'body'),'robot']:[e,e,'kutu '+e.id.split('_k')[1]]),[$('cap'),$('cap'),'alt yazi']]; // [opacity el, rect el (robot body, not its empty svg box), name]
    kids.filter(e=>/_(tg|st)$/.test(e.id)&&vis(e)).forEach(e=>{const a=e.getBoundingClientRect();near.forEach(([o,n,nm])=>{if(!vis(o))return;const r=n.getBoundingClientRect(),w=Math.min(a.right,r.right)-Math.max(a.left,r.left),h=Math.min(a.bottom,r.bottom)-Math.max(a.top,r.top);
     if(w>8&&h>8)O[`sahne ${si} (${s.type}): ${e.id.endsWith('tg')?'tag':'stamp'} ile ${nm} cakisiyor`]??=t.toFixed(1)})})})},t)} // first overlap time per pair
@@ -21,5 +22,6 @@ if(sc){for(let fr=0;fr/30<sc[sc.length-1][2];fr++){const t=fr/30;await pg.evalua
   warn.push(...await pg.evaluate(()=>{const w=[];SC.forEach((s,si)=>{
     if(s.type==='cta')s.lines.forEach((l,i)=>{const e=$(`s${si}_q${i}`),f=parseFloat(e.style.fontSize),f0=+e.dataset.f0;if(f<f0*.75)w.push(`sahne ${si} (cta): satir ${i} "${l.text}" istenen puntonun %${Math.round(f/f0*100)}'ine kuculdu (${Math.round(f)}/${Math.round(f0)} px); metni iki satira bol`)});
     if(s.type==='robot')s.calls.forEach((c,i)=>{const e=$(`s${si}_k${i}`).querySelector('.l'),n=Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight));if(n>2)w.push(`sahne ${si} (robot): kutu ${i} "${c.label}" ${n} satir; kisalt (en fazla 2)`)})});return w}))}
+const pf=await pg.evaluate(()=>window.PF&&[PF.ad,PF.sureMax,DUR]);if(pf&&pf[2]>pf[1])warn.push(`video ${pf[2]} sn, ${pf[0]} siniri ${pf[1]} sn`);
 const fw=await pg.evaluate(()=>window.FIT_WARN||[]);if(fw.length)errs.push('sigmiyor: '+fw.join(' '));
 console.log(dir,JSON.stringify(sc),errs.slice(0,5));warn.forEach(w=>console.log('UYARI: '+w));await b.close();if(errs.length||!sc)process.exitCode=1})();

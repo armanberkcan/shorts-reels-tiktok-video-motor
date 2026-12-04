@@ -1,0 +1,6 @@
+{
+  "_not": "shortcut: degerler resmi kaynaktan dogrulanmadi (yaygin tasarimci notlari, 2026-12); platform arayuzu degisince ya da resmi olcu bulununca guncelle. altSinir = alt arayuz (aciklama, ses, butonlar) baslamadan onceki son y pikseli; capTop = altyazi ust kenari; sure saniye.",
+  "reels":  {"ad": "Instagram Reels", "altSinir": 1520, "capTop": 1335, "sureVarsayilan": 30, "sureMax": 90},
+  "shorts": {"ad": "YouTube Shorts",  "altSinir": 1520, "capTop": 1335, "sureVarsayilan": 30, "sureMax": 60},
+  "tiktok": {"ad": "TikTok",          "altSinir": 1440, "capTop": 1250, "sureVarsayilan": 25, "sureMax": 60}
+}

@@ -16,4 +16,4 @@
 Video içerikleri (senaryo, ses, render), API anahtarları, ses seçimleri, kişisel notlar, `node_modules/`, `tools/` (`.gitignore`'a bak).
 
 ## Kurulum (yeni makine)
-`npm ci` (playwright-core; Chrome kurulu olmalı), ffmpeg essentials'ı `tools/ffmpeg/` altına aç, `git config core.hooksPath .githooks`, gitleaks'i `~/araclar/gitleaks/<sürüm>/` altına koy. Skill: `skills/reels-video-maker` klasörünü `~/.claude/skills/reels-video-maker`'e junction/sembolik bağla (Windows: `mklink /J`).
+`npm ci` (playwright-core; Chrome kurulu olmalı), ffmpeg essentials'ı `tools/ffmpeg/` altına aç, `git config core.hooksPath .githooks`, gitleaks'i `~/araclar/gitleaks/<sürüm>/` altına koy. Skill: `skills/reels-sorulu` klasörünü `~/.claude/skills/reels-sorulu`'e junction/sembolik bağla (Windows: `mklink /J`).

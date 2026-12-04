@@ -6,11 +6,11 @@
 > 3. GitHub'da fork'undan bu deponun `main`'ine pull request gönder.
 > 4. Yalnız depo sahibi inceler; `bash kontrol.sh` yeşilse onaylayıp birleştirir.
 
-Genel akış (dal, onay, değişiklik isteği): [CONTRIBUTING.md](CONTRIBUTING.md). Alan listesi: `skills/reels-video-maker/references/sahneler.md`, cfg: `references/cfg-sema.md`.
+Genel akış (dal, onay, değişiklik isteği): [CONTRIBUTING.md](CONTRIBUTING.md). Alan listesi: `skills/reels-sorulu/references/sahneler.md`, cfg: `references/cfg-sema.md`.
 
 ## Dokunulacak dosyalar
 1. `assets/scenes/<tur>.js`: yeni tür. `build.py` klasördeki tüm `.js`'leri `engine.html`'e kendiliğinden ekler; kayıt gerekmez.
-2. `skills/reels-video-maker/references/sahneler.md`: tabloya `| \`<tur>\` | ne gösterir | alanlar |` satırı.
+2. `skills/reels-sorulu/references/sahneler.md`: tabloya `| \`<tur>\` | ne gösterir | alanlar |` satırı.
 3. `examples/<ornek>/cfg.js`: yeni türü kullanan bir sahne (yoksa görsel regresyon kapsamaz). Yeni örnek klasörü açarsan `script.txt` de koy.
 4. `tests/golden/<ornek>/`: `python tests/test_golden.py --guncelle` ile yeni referanslar.
 `engine.html`, başka türün dosyası, `scripts/` değişmez (değişecekse önce depo sahibine sor).

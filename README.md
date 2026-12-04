@@ -1,14 +1,37 @@
 # reels-motor
 
-1080x1920 kısa video (Reels/TikTok) motoru: `cfg.js` + seslendirme -> HTML sahneler -> MP4.
+1080x1920 kısa video (Instagram Reels / YouTube Shorts / TikTok) motoru: sorular → `cfg.js` + seslendirme → HTML sahneler → MP4.
+Claude Code skill'i (`/reels-sorulu`) önce konu, amaç, kitle, platform, ton, kanca, CTA ve sesi sorar; motor bu seçime göre çalışır.
 
-- Katkı akışı ve kurulum: [CONTRIBUTING.md](CONTRIBUTING.md)
-- Yeni animasyon bölümü (sahne türü) eklemek: [KATKI.md](KATKI.md)
-- Kullanım (skill): `skills/reels-video-maker/SKILL.md`
-- Tema: cfg'de tek alan `tema:'haber'|'neon'|'sade'` (dosyalar `assets/themes/`, yoksa bugünkü varsayılan görünüm). Öncelik: motor varsayılanı < tema < cfg `theme:{...}`. Token listesi `assets/engine.html` `:root`; yeni tema = `assets/themes/<ad>.js` (`THEMES.<ad>={...}`, 18 HyperFrames token'ı zorunlu, `tests/test_tema.py` denetler). Telif: [NOTICE](NOTICE)
-- Üst ilerleme çubuğu varsayılan kapalı; gerekirse cfg `bar:true`.
-- Kapak: `bash scripts/kapak.sh <video-dir>` -> `kapak.jpg` (1080x1920 sabit kare; metin `instagram.md` "## Kapak metni", rozet = "<marka> · <seri>" (seri eşlemesi film.js `SERI`; kişisel seriler depo kökünde git'e girmeyen `seriler.local.json` dosyasına `{"klasör": "rozet"}` ya da `REELS_SERILER` ile verilen yola eklenir; eksik parça düşer, ikisi de yoksa rozet yok), görünüm = videonun teması; metin x 90-990, y 420-1500 güvenli bölgede; önce `reels.sh -k`). İsteğe bağlı marka robotu: şeffaf PNG yolu `REELS_ROBOT` ortam değişkeninde ya da depo kökünde git'e girmeyen `marka.yol` dosyasında (tek satır); yoksa robotsuz. Görsel depoya konmaz
-- Kapak marka adı (isteğe bağlı, kişisel): depo kökünde `marka.ad` dosyasına tek satır hesap adınızı yazın (`echo Hesap Adim > marka.ad`) ya da `REELS_MARKA` ortam değişkenini verin. Dosya git'e girmez (.gitignore); yoksa rozette marka adı çıkmaz.
-- Kontrol: `bash kontrol.sh` (Windows: `Kontrol.bat`)
+## Kurulum
+1. Gerekenler: Node.js, Python 3, Google Chrome, Git (Windows'ta Git Bash), [Claude Code](https://claude.com/claude-code).
+2. `npm ci` (yalnız `playwright-core`; tarayıcı indirmez, kurulu Chrome'u kullanır).
+3. ffmpeg: `tools/ffmpeg/bin/` altında `ffmpeg` ve `ffprobe` olmalı (Windows: gyan.dev "essentials" arşivini `tools/ffmpeg/` olarak aç).
+4. Skill'i bağla (kopya değil; motor kökünü bağın gerçek yolundan bulur):
+   - Windows: `mklink /J "%USERPROFILE%\.claude\skills\reels-sorulu" "<depo>\skills\reels-sorulu"`
+   - macOS/Linux: `ln -s "<depo>/skills/reels-sorulu" ~/.claude/skills/reels-sorulu`
+5. Claude Code'da `/reels-sorulu` yaz. Skill yalnız elle çağrılınca çalışır (`disable-model-invocation`).
 
-- Lisans: MIT ([LICENSE](LICENSE)); uyarlanan tema token'ları Apache-2.0 ([NOTICE](NOTICE)).
+## Ses ve anahtarlar
+- Motor hiçbir API anahtarı okumaz. Seslendirme için Claude'a **kendi** ElevenLabs bağlayıcınızı bağlayın (kredi sizin hesabınızdan) ya da kendi MP3'ünüzü video dizinine koyun.
+- Anahtar, ses kimliği, marka görseli depoya girmez (`.gitignore`). Kişisel ayarlar yalnız yerel dosya/ortam değişkeni:
+  `marka.ad` / `REELS_MARKA` (kapak rozet adı), `marka.yol` / `REELS_ROBOT` (şeffaf PNG yolu), `seriler.local.json` / `REELS_SERILER` (`{"klasör": "rozet"}`).
+
+## Kullanım (elle)
+```bash
+python scripts/brief.py <dizin>/brief.json   # cevaplar -> cfg alanları, süre, senaryo bütçesi
+bash scripts/reels.sh -k <dizin>              # kontrol görseli sheet.jpg
+bash scripts/reels.sh <dizin>                 # final.mp4
+bash scripts/kapak.sh <dizin>                 # kapak.jpg (metin: instagram.md "## Kapak metni")
+```
+- Platform: cfg `platform:'reels'|'shorts'|'tiktok'` → altyazı yeri, güvenli alt sınır ve süre sınırı uyarısı (`assets/platformlar.json`; değerler yaklaşık, resmi ölçü değil).
+- Dil: cfg `dil:'tr'|'en'` (varsayılan `tr`).
+- Tema: cfg `tema:'haber'|'neon'|'sade'` (`assets/themes/`). Öncelik: motor varsayılanı < tema < cfg `theme:{...}`.
+- Ayrıntı: `skills/reels-sorulu/references/`. Örnekler: `examples/`.
+
+## Katkı ve kontrol
+- Katkı akışı: [CONTRIBUTING.md](CONTRIBUTING.md); yeni sahne türü: [KATKI.md](KATKI.md).
+- Kontrol: `bash kontrol.sh` (Windows: `Kontrol.bat`): testler, görsel regresyon, sözdizimi, gitleaks, npm audit.
+
+## Lisans
+MIT ([LICENSE](LICENSE)). Uyarlanan tema token'ları Apache-2.0: [NOTICE](NOTICE).

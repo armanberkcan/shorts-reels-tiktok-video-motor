@@ -69,6 +69,10 @@ function bez(v){const m=/^cubic-bezier\(([^)]*)\)$/.exec(v);if(!m)return null;co
 const sec=v=>parseFloat(v)/(v.endsWith('ms')?1000:1);
 const BEAT=sec(tok('dur-beat'))/.38||1; // 1 = engine default; scales pop/rise, scene and caption entry
 const $=id=>document.getElementById(id);
+const PLATFORMS=/*PLATFORMS*/,PF=CFG.platform?PLATFORMS[CFG.platform]:null;window.PF=PF;
+if(CFG.platform&&(!PF||CFG.platform[0]==='_'))throw new Error(`platform bulunamadi: '${CFG.platform}' (var olanlar: ${Object.keys(PLATFORMS).filter(k=>k[0]!=='_').join(', ')})`);
+if(PF)$('cap').style.top=PF.capTop+'px'; // no platform -> engine default caption position (unchanged look)
+const DIL=CFG.dil||'tr';document.documentElement.lang=DIL; // word matching lower-cases with this locale (tr: I->ı)
 if(CFG.bar===true)$('bar').style.display='block'; // progress bar off by default (user: looks bad on Instagram); cfg bar:true turns it on
 const cl=x=>Math.max(0,Math.min(1,x)), p=(t,a,d)=>cl((t-a)/d);
 let eo=x=>1-Math.pow(1-x,3);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
@@ -77,7 +81,7 @@ eo=bez(tok('ease-standard'))||eo;back=bez(tok('ease-emphasis'))||back;
 const hs=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 function pop(el,t,a,d=0.38,extra=''){const k=p(t,a,d*BEAT);el.style.opacity=cl(k*4);el.style.transform=`scale(${k<=0?0:back(k)}) ${extra}`}
 function rise(el,t,a,d=0.35,dy=80,dx=0){const k=eo(p(t,a,d*BEAT));el.style.opacity=k;el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px)`}
-const norm=s=>s.toLocaleLowerCase('tr');
+const norm=s=>s.toLocaleLowerCase(DIL);
 const bare=s=>norm(s).replace(/[^\p{L}\p{N}%]/gu,'');
 function wi(key,from=0){let [k,n]=String(key).split('#');n=+(n||1);const exact=k.endsWith('$');k=norm(exact?k.slice(0,-1):k);for(let i=from;i<W.length;i++){const w=W[i][0];if((exact?bare(w)===k:norm(w).startsWith(k))&&--n===0)return i}throw new Error('word not found: '+key)}
 const keys=(o,out=[])=>{for(const k in o){const v=o[k];if(v&&typeof v==='object')keys(v,out);else if(typeof v==='string'&&(k==='at'||k==='until'||k==='punchFrom'||/At$/.test(k)))out.push(v)}return out};

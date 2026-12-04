@@ -2,10 +2,16 @@
 
 ```js
 const CFG={dur:DUR,words:WORDS,
+ platform:'reels',                               // isteğe bağlı: reels | shorts | tiktok (assets/platformlar.json): altyazı yeri, probe güvenli bölge + süre sınırı uyarısı; yoksa eski görünüm, kontrol yok
+ dil:'tr',                                       // isteğe bağlı: tr (varsayılan) | en; kelime eşleşmesi bu dilde küçük harfe çevrilir (tr: I->ı)
  tema:'neon',                                    // isteğe bağlı: haber | neon | sade (assets/themes/); yoksa varsayılan görünüm
  theme:{a:'#22e1ff',b:'#9b6bff',c:'#ff5fd2',bl1:'#6a3dff',bl2:'#00c2ff',bl3:'#ff3dbb'}, // isteğe bağlı: temanın üstüne tek tek token
  scenes:[ {type:'hook',...}, {type:'...',from:'Kelime',cap:true,...}, ..., {type:'cta',from:'Sen$',...} ]};
 ```
+
+`platform`, `dil`, `tema` satırını elle seçme: `brief.py` çıktısındaki `cfg` değerini aynen yaz.
+Platform değerleri resmi kaynaktan doğrulanmadı (dosyadaki `_not`); sağdaki platform butonları kontrol edilmez.
+`dil:'en'` için `gen.py` tahmini hızı ve `align.py` sayı okunuşu Türkçe ayarlı kalır (yalnız zamanlama tahmini etkilenir; gerçek sesle hizalama noktalama duraklarına dayanır).
 
 Tema seçiliyse cfg'deki palet renkleri (`#ffe14a` sarı, `#25d366` yeşil, `#ff4d5e` kırmızı, `#b9b3e6` soluk, `#22e1ff`, `#9b6bff`, `#ff5fd2`) temanın karşılığına döner; başka hex (ör. `#5b6cff`) bilinçli renk olarak aynen kalır.
 
