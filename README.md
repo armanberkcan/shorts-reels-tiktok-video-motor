@@ -1,4 +1,4 @@
-# reels-motor
+# Shorts/Reels/TikTok Video Motor
 
 1080x1920 kısa video (Instagram Reels / YouTube Shorts / TikTok) motoru: sorular → `cfg.js` + seslendirme → HTML sahneler → MP4.
 Claude Code skill'i (`/reels-sorulu`) önce konu, amaç, kitle, platform, ton, kanca, CTA ve sesi sorar; motor bu seçime göre çalışır.
