@@ -1,6 +1,9 @@
 {
-  "_not": "shortcut: degerler resmi kaynaktan dogrulanmadi (yaygin tasarimci notlari, 2026-12); platform arayuzu degisince ya da resmi olcu bulununca guncelle. altSinir = alt arayuz (aciklama, ses, butonlar) baslamadan onceki son y pikseli; capTop = altyazi ust kenari; sure saniye.",
-  "reels":  {"ad": "Instagram Reels", "altSinir": 1520, "capTop": 1335, "sureVarsayilan": 30, "sureMax": 90},
-  "shorts": {"ad": "YouTube Shorts",  "altSinir": 1520, "capTop": 1335, "sureVarsayilan": 30, "sureMax": 60},
-  "tiktok": {"ad": "TikTok",          "altSinir": 1440, "capTop": 1250, "sureVarsayilan": 25, "sureMax": 60}
+  "_not": "Organik video icin resmi piksel degeri yayimlanmiyor; degerler reklam rehberi ve sektor kaynaklarina dayanir (arastirma 2026-12-04, kaynaklar README). altSinir = alt arayuz (aciklama, ses, butonlar) baslamadan onceki son y pikseli; capTop = altyazi ust kenari (altSinir - 185: iki satir altyazi sigar); sahne katmani capTop/1335 oraninda kuculur; sure saniye.",
+  "reels":  {"ad": "Instagram Reels", "altSinir": 1248, "capTop": 1063, "sureVarsayilan": 30, "sureMax": 90,
+             "kaynak": "altSinir: Meta Reels reklam rehberi 'alt %35' (resmi, reklam). shortcut: sureMax 90 Meta promosyon siniri, organik ust sinir BELIRSIZ (3 dk olabilir); resmi organik deger bulununca guncelle."},
+  "shorts": {"ad": "YouTube Shorts",  "altSinir": 1520, "capTop": 1335, "sureVarsayilan": 30, "sureMax": 180,
+             "kaynak": "sureMax: YouTube Help 15424877 (resmi, 3 dk). shortcut: altSinir BELIRSIZ (Google sablonu okunamadi, sektor ~1459); sablon dogrulaninca guncelle."},
+  "tiktok": {"ad": "TikTok",          "altSinir": 1260, "capTop": 1075, "sureVarsayilan": 25, "sureMax": 60,
+             "kaynak": "shortcut: altSinir BELIRSIZ (sektor kaynagi, alt 660 px; TikTok sablonu dogrulanmadi). sureMax 60 TikTok reklam siniri; organik ust sinir BELIRSIZ (10-60 dk celiskili)."}
 }

@@ -10,7 +10,7 @@ const CFG={dur:DUR,words:WORDS,
 ```
 
 `platform`, `dil`, `tema` satırını elle seçme: `brief.py` çıktısındaki `cfg` değerini aynen yaz.
-Platform değerleri resmi kaynaktan doğrulanmadı (dosyadaki `_not`); sağdaki platform butonları kontrol edilmez.
+Platform değerleri reklam rehberi ve sektör kaynaklarına dayanır (organik için resmi piksel değeri yok; dosyadaki `_not`/`kaynak`). Altyazı yükselince sahne katmanı orantılı küçülür; sağdaki platform butonları ve üst bölge kontrol edilmez.
 `dil:'en'` için `gen.py` tahmini hızı ve `align.py` sayı okunuşu Türkçe ayarlı kalır (yalnız zamanlama tahmini etkilenir; gerçek sesle hizalama noktalama duraklarına dayanır).
 
 Tema seçiliyse cfg'deki palet renkleri (`#ffe14a` sarı, `#25d366` yeşil, `#ff4d5e` kırmızı, `#b9b3e6` soluk, `#22e1ff`, `#9b6bff`, `#ff5fd2`) temanın karşılığına döner; başka hex (ör. `#5b6cff`) bilinçli renk olarak aynen kalır.

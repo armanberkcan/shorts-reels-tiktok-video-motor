@@ -20,7 +20,7 @@ assert k == 0 and r['cfg'] == "platform:'shorts',dil:'tr'", r  # no tema -> engi
 k, r = calis({**ZORUNLU, 'platform': 'reels', 'tema': 'varsayilan', 'ton': 'ciddi'})
 assert k == 0 and r['tema'] is None, r
 for c, msg in (({**ZORUNLU, 'kitle': ' ', 'platform': 'reels'}, 'kitle'), ({**ZORUNLU, 'platform': 'vine'}, 'platform'),
-               ({**ZORUNLU, 'platform': 'shorts', 'sure': 120}, 'sure'), ({**ZORUNLU, 'platform': 'reels', 'tema': 'pembe'}, 'tema'),
+               ({**ZORUNLU, 'platform': 'shorts', 'sure': 200}, 'sure'), ({**ZORUNLU, 'platform': 'reels', 'tema': 'pembe'}, 'tema'),
                ({**ZORUNLU, 'platform': '_not'}, 'platform'), ({**ZORUNLU, 'platform': 'reels', 'dil': 'de'}, 'dil')):
     k, r = calis(c); assert k == 2 and msg in r, (c, k, r)
 print('brief: ok')

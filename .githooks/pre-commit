@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Staged değişiklikleri gitleaks ile tarar (komut: gitleaks resmi .pre-commit-hooks.yaml, v8.30.1).
-GITLEAKS="${GITLEAKS:-$HOME/araclar/gitleaks/8.30.1/gitleaks.exe}"
+GITLEAKS="${GITLEAKS:-$(command -v gitleaks)}"  # PATH, or GITLEAKS=<path>
 if [ ! -x "$GITLEAKS" ]; then
-  echo "pre-commit: gitleaks bulunamadı ($GITLEAKS); commit durduruldu." >&2
+  echo "pre-commit: gitleaks bulunamadı (PATH'e ekle ya da GITLEAKS=<yol>); commit durduruldu." >&2
   exit 1
 fi
 exec "$GITLEAKS" git --pre-commit --redact --staged --verbose --no-banner

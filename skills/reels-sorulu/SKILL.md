@@ -46,7 +46,7 @@ python "$M/scripts/brief.py" <dizin>/brief.json
    bash "$M/scripts/reels.sh" -k <dizin>   # yalnız kontrol görseli: <dizin>/sheet.jpg
    bash "$M/scripts/reels.sh" <dizin>      # tam hat: sessiz.mp4 + final.mp4
    ```
-   Önce `-k` ile resme bak (taşma, çakışma, boş sahne). Probe hata verirse durur; `UYARI:` satırlarını düzelt. Platform uyarıları: `platform alt guvenli siniri asiyor` (öğeyi yukarı al), `video N sn, <platform> siniri` (senaryoyu kısalt).
+   Önce `-k` ile resme bak (taşma, çakışma, boş sahne). Probe hata verirse durur; `UYARI:` satırlarını düzelt. Platform hataları (render durur): `platform alt guvenli siniri asiyor`, `alt yaziyla cakisiyor` (öğeyi yukarı al ya da o sahnede `cap:false`); uyarı: `video N sn, <platform> siniri` (senaryoyu kısalt).
 7. **Dosya güvenliği.** Betikler silmez; üzerine yazılan dosyalar dizindeki `_eski/` klasörüne taşınır.
 8. **Teslim.** Tonlamayı, özel ad telaffuzunu ve temsili öğeleri kullanıcıya kontrol ettir.
 9. **Ders çıkar.** Çözdüğün bir sorun varsa `$M/DERSLER.md`'ye bir satır gözlem; motorun eksiği ise `$M/IYILESTIRME.md` "Açık" altına. Kişisel bilgi, yerel yol, anahtar yazma.

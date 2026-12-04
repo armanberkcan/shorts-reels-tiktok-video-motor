@@ -1,5 +1,5 @@
-# python tests/test_platform.py -> CFG.platform changes the engine: caption top from assets/platformlar.json, probe warns on
-# elements below the platform safe zone and on duration over the platform limit; unknown platform -> error.
+# python tests/test_platform.py -> CFG.platform changes the engine: caption top from assets/platformlar.json, scene layer shrinks
+# above it, probe errors on elements below the safe zone / over the caption and warns on duration over the platform limit; unknown platform -> error.
 # CFG.dil:'en' -> html lang en and English words match (I/i lower-case the English way); no platform -> default caption top.
 import json, os, re, shutil, subprocess, sys, tempfile
 K = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -17,8 +17,10 @@ def hazirla(d, ek, script=None):
 
 with tempfile.TemporaryDirectory() as d:
     k, o = hazirla(d, "platform:'tiktok',")
-    assert k == 0 and 'sigmiyor' not in o, o
-    assert re.search(r'UYARI: .*platform alt guvenli siniri asiyor \(\d+>1440 px, TikTok\)', o), o
+    assert k == 0 and 'sigmiyor' not in o and 'cakisiyor (TikTok)' not in o, o  # scene layer shrinks above the higher caption
+    f = os.path.join(d, 'cfg.js'); c = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(c.replace('tagY:1150', 'tagY:1450'))
+    r = run('node', os.path.join(K, 'scripts', 'probe.js'), d); o = r.stdout + r.stderr  # tag pushed into the caption: error, not a warning
+    assert r.returncode == 1 and re.search(r"sahne 3 \(robot\): tg (alt yaziyla cakisiyor|platform alt guvenli siniri asiyor) .*TikTok", o), o
     js = open(os.path.join(d, 'words.js'), encoding='utf-8').read()
     open(os.path.join(d, 'words.js'), 'w', encoding='utf-8').write(re.sub(r'DUR=[\d.]+', 'DUR=75', js))  # longer than the TikTok limit
     r = run('node', os.path.join(K, 'scripts', 'probe.js'), d); o = r.stdout + r.stderr
