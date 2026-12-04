@@ -1,0 +1,16 @@
+reels-motor
+
+Bu depodaki tema sözleşmesi (assets/engine.html :root bloğundaki ilk 18 token adı ve anlamı:
+bg, fg, muted, surface, border, brand, accent, accent-2, font-display, font-body, font-mono,
+radius, space-1, space-2, space-3, dur-beat, ease-standard, ease-emphasis) ve assets/themes/*.js
+içindeki bazı başlangıç değerleri HyperFrames projesinden uyarlanmıştır:
+
+  HyperFrames - https://github.com/heygen-com/hyperframes (themes/CONTRACT.md, themes/*.css)
+  Copyright 2026 HeyGen, Inc.
+  Apache License, Version 2.0 - tam metin: LICENSES/Apache-2.0.txt (https://www.apache.org/licenses/LICENSE-2.0)
+
+Değişiklikler (2026-11-17): CSS dosyaları yerine JS nesneleri; cqmin yerine 1080x1920 için px;
+JS ile hesaplanan easing (cubic-bezier) ve dur-beat çarpanı; altyazı (cap-*) ve arka plan
+(grid, vig, bl1-3), muted-2, panel token'ları eklendi; sahne şablonlarındaki sabit renkler token'a bağlandı. HeyGen/HyperFrames adı ve logosu için marka hakkı verilmez.
+
+LICENSES/Apache-2.0.txt yalnız yukarıdaki uyarlanan kısım için geçerlidir; deponun geri kalanı MIT lisanslıdır (LICENSE); uyarlanan tema kısmı Apache-2.0 olarak kalır.

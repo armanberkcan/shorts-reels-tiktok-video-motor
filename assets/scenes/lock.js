@@ -1,0 +1,11 @@
+// scene 'lock': builds DOM once into d, pushes a pure render step R.push(t=>...). Fields: see references/sahneler.md
+SCENES.lock=(s,si,d,id,chipH,chipR)=>{
+  d.innerHTML=chipH+`<svg class="abs" id="${id('lk')}" width="240" height="240" viewBox="0 0 48 48" style="left:420px;top:370px;overflow:visible"><path id="${id('sh')}" d="M15 21v-6a9 9 0 0118 0v6" fill="none" stroke="var(--fg)" stroke-width="4.5" stroke-linecap="round"/><rect x="9" y="21" width="30" height="22" rx="5" fill="var(--a)"/><circle cx="24" cy="31" r="3.2" fill="var(--bg)"/><rect x="22.6" y="31" width="2.8" height="7" rx="1.2" fill="var(--bg)"/></svg>
+  <div class="abs glass" id="${id('pw')}" style="left:190px;top:640px;width:700px;height:130px;display:flex;align-items:center;justify-content:center;gap:26px;border-color:var(--a)"><span style="font-weight:700;font-size:30px;letter-spacing:3px;color:var(--muted);margin-right:10px;white-space:nowrap">${s.pwLabel}</span>${[0,1,2,3,4].map(i=>`<i id="${id('dt'+i)}" style="display:block;flex:none;width:38px;height:38px;border-radius:50%;background:var(--y)"></i>`).join('')}</div>`+
+  s.steps.map((it,i)=>`<div class="abs item glass" id="${id('i'+i)}" style="top:${810+i*150}px;height:128px"><span class="tag" style="background:${it.color||'var(--a)'};font-size:40px;padding:6px 22px">${i+1}</span><div class="tt" style="font-size:44px;white-space:nowrap">${it.text}</div></div>`).join('');
+  const tl=T(s,s.lockAt),ts=s.steps.map(it=>T(s,it.at)-.08);
+  R.push(t=>{chipR(t);pop($(id('lk')),t,s.t0+.2,.4,`rotate(${Math.sin(t*3)*3}deg)`);const kc=eo(p(t,tl,.3));$(id('sh')).setAttribute('transform',`translate(0 ${-5*(1-kc)}) rotate(${-28*(1-kc)} 33 21)`);
+   rise($(id('pw')),t,tl-.2,.3,60);[0,1,2,3,4].forEach(i=>pop($(id('dt'+i)),t,tl+.1+i*.12,.22));
+   ts.forEach((a,i)=>{const e=$(id('i'+i));rise(e,t,a,.34,0,i%2?500:-500);const g=p(t,a,.12)*(1-p(t,a+.7,.6));e.style.borderColor=g>.05?'var(--a)':'var(--border)'})});
+};
+FIT.lock=(s,q,T_)=>{const pw=q('pw');const lb=pw.firstElementChild;shrink(lb,()=>lb.offsetWidth+10+5*(38+26)+60<=pw.clientWidth,T_+'.pwLabel');s.steps.forEach((_,i)=>{const it=q('i'+i);fitIn(it.querySelector('.tt'),it,T_+'.step'+i)})}; // label + margin + 5 dots with gaps + 30 px inner padding per side (centred flex hides overflow from scrollWidth)

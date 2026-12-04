@@ -1,0 +1,35 @@
+# Büyük / kurulumla gelen
+node_modules/
+tools/
+# Video içerikleri ve üretilen dosyalar (motor deposuna girmez)
+_eski/
+*.mp4
+*.mov
+*.webm
+*.mp3
+*.wav
+*.jpg
+*.png
+words.json
+words.js
+index.html
+# Gizli bilgi
+.env
+.env.*
+*.key
+*.pem
+# Geçici
+__pycache__/
+~$*
+Thumbs.db
+desktop.ini
+.claude/settings.local.json
+# Görsel regresyon: referanslar depoda, test çıktısı değil
+!tests/golden/**/*.jpg
+tests/_golden_out/
+tests/_tmp_kapak/
+# Yerel marka ayarları: görsel yolu ve marka adı (kişisel, depoya girmez)
+marka.yol
+marka.ad
+# Yerel seri rozetleri: {"klasör": "rozet"} (kişisel, depoya girmez)
+seriler.local.json

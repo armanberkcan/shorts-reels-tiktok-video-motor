@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<style>
+/* Tema sözleşmesi: ilk 18 token HyperFrames themes/CONTRACT.md'den uyarlandı (Apache-2.0, bkz. NOTICE); ease-* yok = motor eğrisi.
+   Değerler = temasız (bugünkü) görünüm. Öncelik: bu varsayılan < CFG.tema (assets/themes) < CFG.theme. */
+:root{--bg:#07060f;--fg:#fff;--muted:#b9b3e6;--surface:linear-gradient(160deg,rgba(40,34,80,.96),rgba(20,16,44,.96));--border:rgba(255,255,255,.18);
+--brand:#22e1ff;--accent:#9b6bff;--accent-2:#ff5fd2;--font-display:'Poppins','Inter',sans-serif;--font-body:'Poppins','Inter',sans-serif;--font-mono:Consolas,'Courier New',monospace;
+--radius:32px;--space-1:10px;--space-2:28px;--space-3:34px;--dur-beat:.38s;
+--a:var(--brand);--b:var(--accent);--c:var(--accent-2);--y:#ffe14a;--bl1:#6a3dff;--bl2:#00c2ff;--bl3:#ff3dbb;--ok:#25d366;--bad:#ff4d5e;--muted-2:#d8d4f5;--panel:rgba(14,12,32,.92);--grid:rgba(160,150,255,.09);--vig:rgba(4,3,10,.88);
+--cap-font:var(--font-body);--cap-fg:#fff;--cap-dim:rgba(255,255,255,.55);--cap-hi-bg:var(--y);--cap-hi-fg:#07060f;--cap-shadow:0 6px 30px rgba(0,0,0,.9)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:var(--font-body);color:var(--fg)}
+#stage{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+#grid{position:absolute;inset:-200px;background-image:linear-gradient(var(--grid) 2px,transparent 2px),linear-gradient(90deg,var(--grid) 2px,transparent 2px);background-size:120px 120px}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 35%,var(--vig) 100%)}
+.pt{position:absolute;border-radius:50%;background:var(--a)}
+#flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff,var(--a) 60%,transparent 100%);opacity:0;pointer-events:none}
+.scene{position:absolute;inset:0;opacity:0}
+.abs{position:absolute;will-change:transform,opacity}
+.c{left:0;width:1080px;text-align:center}
+.grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{display:inline-block;padding:14px 34px;border-radius:999px;font-weight:700;font-size:38px;letter-spacing:4px;border:3px solid var(--a);color:var(--a);background:color-mix(in srgb,var(--fg) 5%,transparent);white-space:nowrap}
+.big{font-family:var(--font-display);font-weight:900;line-height:1.04;letter-spacing:-2px}
+#cap{position:absolute;left:50px;width:980px;top:1335px;text-align:center;font-family:var(--cap-font);font-weight:800;font-size:74px;line-height:1.2;text-shadow:var(--cap-shadow)}
+#cap span{display:inline-block;margin:0 8px;padding:0 var(--space-1);border-radius:16px;color:var(--cap-dim)}
+#cap span.on{color:var(--cap-fg)}#cap span.act{color:var(--cap-hi-fg);background:var(--cap-hi-bg);text-shadow:none}
+#bar{display:none;position:absolute;left:0;top:0;height:10px;background:linear-gradient(90deg,var(--a),var(--b),var(--c))}
+.stamp{padding:12px 22px;border:6px solid var(--y);color:var(--y);font-weight:900;font-size:40px;border-radius:14px;letter-spacing:2px;background:color-mix(in srgb,var(--bg) 80%,transparent);white-space:nowrap}
+.glass{border-radius:var(--radius);background:var(--surface);border:3px solid var(--border);box-shadow:0 0 40px rgba(0,0,0,.4)}
+.item{left:70px;width:940px;display:flex;align-items:center;gap:var(--space-2);padding:0 var(--space-3)}
+.item .tag{font-weight:800;font-size:28px;letter-spacing:3px;padding:8px 18px;border-radius:12px;color:var(--bg);white-space:nowrap}
+.item .tt{font-weight:800;font-size:50px;line-height:1.08}
+.item .sb{font-size:31px;color:var(--muted);margin-top:4px}
+.ic{flex:none;width:110px;height:110px;border-radius:26px;display:flex;align-items:center;justify-content:center}
+.ic svg,.ics{width:70px;height:70px;fill:none;stroke:var(--bg);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.call{width:320px;padding:18px 22px;border-radius:26px;background:var(--panel);border:3px solid var(--a);box-shadow:0 0 36px rgba(0,0,0,.5)}
+.call .v{font-weight:900;font-size:54px;line-height:1.05;color:var(--a)}
+.call .l{font-size:32px;font-weight:600;color:var(--muted-2);line-height:1.15}.call .l.solo{font-size:42px;font-weight:800;color:var(--fg)}
+.bars{display:flex;align-items:center;gap:8px;height:130px}
+.bars i{display:block;width:16px;border-radius:8px;background:var(--fg)}
+</style></head><body>
+<div id="stage">
+ <div class="blob" id="b1" style="width:800px;height:800px;background:var(--bl1)"></div>
+ <div class="blob" id="b2" style="width:700px;height:700px;background:var(--bl2)"></div>
+ <div class="blob" id="b3" style="width:600px;height:600px;background:var(--bl3);opacity:.3"></div>
+ <div id="grid"></div><div id="pts"></div><div id="vig"></div>
+ <div id="scenes"></div>
+ <div id="flash"></div>
+ <div id="cap"></div><div id="bar"></div>
+</div>
+<script src="words.js"></script><script src="cfg.js"></script>
+<script>
+const W=CFG.words, SC=CFG.scenes;
+const THEMES={};
+/*THEMES*/
+const TH=CFG.tema?THEMES[CFG.tema]:{};
+if(!TH)throw new Error(`tema bulunamadi: '${CFG.tema}' (var olanlar: ${Object.keys(THEMES).join(', ')})`);
+const TOK={...TH,...CFG.theme};
+// with a tema, cfg colours equal to an engine palette default follow the theme; other hex values stay (deliberate override)
+if(CFG.tema){const PAL={'#22e1ff':'a','#9b6bff':'b','#ff5fd2':'c','#ffe14a':'y','#25d366':'ok','#ff4d5e':'bad','#b9b3e6':'muted','#d8d4f5':'muted-2','#07060f':'bg','#fff':'fg','#ffffff':'fg'};
+ const walk=o=>{for(const k in o){const v=o[k];if(v&&typeof v==='object')walk(v);else if(typeof v==='string'&&PAL[v.toLowerCase()])o[k]=`var(--${PAL[v.toLowerCase()]})`}};walk(SC);
+ TOK['svg-font']??='var(--font-display)'} // without a tema SVG numbers keep their bare Poppins (font matching differs from the CSS list)
+for(const k in TOK)document.documentElement.style.setProperty('--'+k,TOK[k]);
+const tok=k=>getComputedStyle(document.documentElement).getPropertyValue('--'+k).trim();
+// t-driven animation cannot use CSS easing: cubic-bezier(x1,y1,x2,y2) token -> JS curve (bisection on x)
+function bez(v){const m=/^cubic-bezier\(([^)]*)\)$/.exec(v);if(!m)return null;const [x1,y1,x2,y2]=m[1].split(',').map(Number),f=(a,b,u)=>3*a*u*(1-u)*(1-u)+3*b*u*u*(1-u)+u*u*u;
+ return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1;for(let i=0;i<32;i++){const u=(lo+hi)/2;if(f(x1,x2,u)<x)lo=u;else hi=u}return f(y1,y2,(lo+hi)/2)}}
+const sec=v=>parseFloat(v)/(v.endsWith('ms')?1000:1);
+const BEAT=sec(tok('dur-beat'))/.38||1; // 1 = engine default; scales pop/rise, scene and caption entry
+const $=id=>document.getElementById(id);
+if(CFG.bar===true)$('bar').style.display='block'; // progress bar off by default (user: looks bad on Instagram); cfg bar:true turns it on
+const cl=x=>Math.max(0,Math.min(1,x)), p=(t,a,d)=>cl((t-a)/d);
+let eo=x=>1-Math.pow(1-x,3);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+let back=x=>{const c=2.2;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+eo=bez(tok('ease-standard'))||eo;back=bez(tok('ease-emphasis'))||back;
+const hs=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function pop(el,t,a,d=0.38,extra=''){const k=p(t,a,d*BEAT);el.style.opacity=cl(k*4);el.style.transform=`scale(${k<=0?0:back(k)}) ${extra}`}
+function rise(el,t,a,d=0.35,dy=80,dx=0){const k=eo(p(t,a,d*BEAT));el.style.opacity=k;el.style.transform=`translate(${(1-k)*dx}px,${(1-k)*dy}px)`}
+const norm=s=>s.toLocaleLowerCase('tr');
+const bare=s=>norm(s).replace(/[^\p{L}\p{N}%]/gu,'');
+function wi(key,from=0){let [k,n]=String(key).split('#');n=+(n||1);const exact=k.endsWith('$');k=norm(exact?k.slice(0,-1):k);for(let i=from;i<W.length;i++){const w=W[i][0];if((exact?bare(w)===k:norm(w).startsWith(k))&&--n===0)return i}throw new Error('word not found: '+key)}
+const keys=(o,out=[])=>{for(const k in o){const v=o[k];if(v&&typeof v==='object')keys(v,out);else if(typeof v==='string'&&(k==='at'||k==='until'||k==='punchFrom'||/At$/.test(k)))out.push(v)}return out};
+let cursor=0;SC.forEach((s,i)=>{try{s.i0=i===0?0:wi(s.from,cursor+1)}catch(e){throw new Error(`sahne ${i} (${s.type}) from:'${s.from}' bulunamadi; from, onceki sahnenin son anahtar kelimesinden sonra gelmeli`)}cursor=s.i0;for(const k of keys(s)){try{cursor=Math.max(cursor,wi(k,s.i0))}catch(e){}}s.t0=i===0?0:W[s.i0][1]-.12});
+SC.forEach((s,i)=>{s.t1=i<SC.length-1?SC[i+1].t0:DUR;s.i1=i<SC.length-1?SC[i+1].i0:W.length});
+const T=(s,key)=>typeof key==='number'?s.t0+key:W[wi(key,s.i0)][1];
+const I={check:'<path d="M8 25l11 11L40 13"/>',x:'<path d="M12 12l24 24M36 12L12 36"/>',warn:'<path d="M24 6L4 41h40zM24 19v11M24 35v1"/>',
+ broom:'<path d="M34 6L22 24M14 22l14 8-6 14H8z M12 44l2-8M18 44l2-7"/>',shirt:'<path d="M16 6l-11 8 5 8 5-3v23h18V19l5 3 5-8-11-8c-2 4-14 4-16 0z"/>',dish:'<circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="9"/>',
+ doc:'<path d="M12 5h17l8 8v30H12zM29 5v9h8M18 23h13M18 30h13M18 37h8"/>',steth:'<path d="M12 6v12a9 9 0 0018 0V6M21 27v6a9 9 0 0018 0v-4"/><circle cx="39" cy="25" r="4"/>',eye:'<path d="M3 24s8-13 21-13 21 13 21 13-8 13-21 13S3 24 3 24z"/><circle cx="24" cy="24" r="6"/>',
+ user:'<circle cx="24" cy="16" r="9"/><path d="M6 43c2-11 10-15 18-15s16 4 18 15"/>',calc:'<rect x="9" y="5" width="30" height="38" rx="5"/><path d="M15 13h18M16 24h3M23 24h3M30 24h3M16 31h3M23 31h3M30 31h3M16 37h3M23 37h3M30 37h3"/>',
+ kb:'<rect x="4" y="13" width="40" height="22" rx="4"/><path d="M10 20h3M17 20h3M24 20h3M31 20h3M12 28h24"/>',head:'<path d="M8 28v-4a16 16 0 0132 0v4"/><rect x="5" y="27" width="8" height="13" rx="3"/><rect x="35" y="27" width="8" height="13" rx="3"/><path d="M39 40c0 4-5 5-11 5"/>',
+ chef:'<path d="M14 26a8 8 0 114-15 8 8 0 0112 0 8 8 0 114 15v14H14zM14 34h20"/>',wrench:'<path d="M41 13a10 10 0 01-13 9L12 38a4 4 0 01-6-6l16-16a10 10 0 019-13l-5 6 2 6 6 2z"/>',heart:'<path d="M24 41S6 30 6 18a9 9 0 0118-3 9 9 0 0118 3c0 12-18 23-18 23z"/><path d="M12 24h7l3-6 4 11 3-5h7"/>',
+ lock:'<rect x="9" y="21" width="30" height="22" rx="5"/><path d="M15 21v-6a9 9 0 0118 0v6"/>',phone:'<path d="M13 5h7l3 10-5 3a24 24 0 0012 12l3-5 10 3v7a4 4 0 01-4 4A34 34 0 019 9a4 4 0 014-4z"/>',ask:'<path d="M17 17a7 7 0 1110 7c-2 1-3 3-3 6M24 37v1"/><circle cx="24" cy="24" r="20"/>'};
+const ico=(n,col='var(--bg)')=>`<svg class="ics" viewBox="0 0 48 48" style="stroke:${col}">${I[n]||''}</svg>`;
+const ROBOT=(id)=>`<svg viewBox="0 0 400 640" width="480" height="768" id="${id}" style="overflow:visible"><defs><linearGradient id="${id}g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f2ff"/><stop offset="1" stop-color="#9d97cf"/></linearGradient></defs>
+ <ellipse cx="200" cy="628" rx="130" ry="14" fill="#000" opacity=".45"/>
+ <g id="${id}body"><rect x="138" y="420" width="50" height="185" rx="24" fill="url(#${id}g)"/><rect x="212" y="420" width="50" height="185" rx="24" fill="url(#${id}g)"/><rect x="122" y="592" width="72" height="32" rx="16" fill="#cfcaf0"/><rect x="206" y="592" width="72" height="32" rx="16" fill="#cfcaf0"/>
+ <g id="${id}armL"><rect x="62" y="222" width="46" height="130" rx="23" fill="url(#${id}g)"/><rect x="62" y="335" width="46" height="112" rx="23" fill="#cfcaf0"/><circle cx="85" cy="456" r="24" fill="#e9e6ff"/></g>
+ <g id="${id}armR"><rect x="292" y="222" width="46" height="130" rx="23" fill="url(#${id}g)"/><g id="${id}foreR"><rect x="292" y="335" width="46" height="112" rx="23" fill="#cfcaf0"/><circle cx="315" cy="456" r="24" fill="#e9e6ff"/></g></g>
+ <rect x="110" y="208" width="180" height="236" rx="54" fill="url(#${id}g)"/><circle cx="200" cy="292" r="20" fill="var(--a)" id="${id}chest"/><circle cx="200" cy="292" r="34" fill="none" stroke="var(--a)" stroke-width="4" opacity=".5"/>
+ <rect x="184" y="176" width="32" height="40" rx="10" fill="#b5b0de"/>
+ <g id="${id}head"><circle cx="116" cy="124" r="15" fill="#b5b0de"/><circle cx="284" cy="124" r="15" fill="#b5b0de"/><rect x="118" y="56" width="164" height="134" rx="58" fill="url(#${id}g)"/><rect x="138" y="92" width="124" height="60" rx="30" fill="#0b0a18"/>
+ <g id="${id}eyes"><circle cx="174" cy="122" r="11" fill="var(--a)"/><circle cx="226" cy="122" r="11" fill="var(--a)"/></g></g></g></svg>`;
+function robotAnim(id,t,wave=1){const bob=Math.sin(t*2.4)*6;$(id+'body').setAttribute('transform',`translate(0 ${bob})`);
+ $(id+'head').setAttribute('transform',`rotate(${Math.sin(t*1.7)*4} 200 190)`);const bl=(t%2.6)<.12?.1:1;$(id+'eyes').setAttribute('transform',`translate(0 ${122*(1-bl)}) scale(1 ${bl})`);
+ $(id+'armL').setAttribute('transform',`rotate(${6+Math.sin(t*2.4)*3} 85 235)`);$(id+'armR').setAttribute('transform',`rotate(${-6-wave*(138+Math.sin(t*7)*14)} 315 235)`);$(id+'foreR').setAttribute('transform',`rotate(${-wave*(18+Math.sin(t*7+1)*16)} 315 345)`);
+ $(id+'chest').setAttribute('opacity',.6+.4*Math.sin(t*5))}
+const R=[];const host=$('scenes');
+const SCENES={},FIT={};
+/*SCENES*/
+SC.forEach((s,si)=>{const d=document.createElement('div');d.className='scene';d.id='s'+si;host.appendChild(d);const id=x=>`s${si}_${x}`;const chipH=`<div class="abs c" id="${id('h')}" style="top:270px"><span class="chip">${s.chip||''}</span></div>`;const chipR=t=>rise($(id('h')),t,s.t0+.1,.3,-60);
+ (SCENES[s.type]||(()=>{}))(s,si,d,id,chipH,chipR);
+});
+// auto-fit: shrink font until the element fits (re-runs after webfonts load, from the original size)
+const FIT_WARN=[];window.FIT_WARN=FIT_WARN;
+function shrink(el,ok,tag){if(!el)return;const f0=+(el.dataset.f0||(el.dataset.f0=parseFloat(getComputedStyle(el).fontSize)));let f=f0;el.style.fontSize=f+'px';while(!ok()&&f>f0*.4){f*=.96;el.style.fontSize=f+'px'}if(!ok())FIT_WARN.push(tag)}
+const natW=el=>{const w=el.style.width;el.style.width='max-content';const r=el.offsetWidth;el.style.width=w;return r};
+const fitC=(el,tag)=>shrink(el,()=>natW(el)<=1000,tag); // centred full-width line: 40 px side margin
+function fitX(el,tag){if(!el)return;const L0=+(el.dataset.l0||(el.dataset.l0=el.offsetLeft));shrink(el,()=>{const w=el.offsetWidth;el.style.left=(L0+w>1020?Math.max(60,1020-w):L0)+'px';return el.offsetLeft+w<=1020},tag)} // slide left first, then shrink; 60 px leaves room for the pop overshoot
+const fitIn=(el,box,tag)=>shrink(el,()=>box.scrollWidth<=box.clientWidth+1,tag);
+function fitAll(){FIT_WARN.length=0;SC.forEach((s,si)=>{const q=k=>$(`s${si}_${k}`),T_=s.type+si;if(FIT[s.type])FIT[s.type](s,q,T_)})}
+fitAll();document.fonts.ready.then(fitAll);
+// particles
+const NP=34;$('pts').innerHTML=[...Array(NP)].map((_,i)=>`<i class="pt" id="pt${i}"></i>`).join('');
+// captions
+const chunks=[];SC.forEach(s=>{if(!s.cap)return;let cur=[];for(let i=s.i0;i<s.i1;i++){cur.push(i);const w=W[i][0];if(/[,.;:!?…]$/.test(w)||cur.length>=3||(w.length>9&&cur.length>=2)){chunks.push({w:cur,end:s.t1});cur=[]}}if(cur.length)chunks.push({w:cur,end:s.t1})});
+let lastChunk=-1;
+function render(t){
+ $('b1').style.transform=`translate(${-200+Math.sin(t*.5)*180}px,${100+Math.cos(t*.4)*200}px)`;
+ $('b2').style.transform=`translate(${520+Math.cos(t*.45)*160}px,${1000+Math.sin(t*.55)*220}px)`;
+ $('b3').style.transform=`translate(${300+Math.sin(t*.7+2)*260}px,${500+Math.cos(t*.6+1)*300}px)`;
+ $('grid').style.transform=`translateY(${(t*40)%120}px)`;$('bar').style.width=(t/DUR*1080)+'px';
+ for(let i=0;i<NP;i++){const e=$('pt'+i),sz=4+hs(i)*7,sp=40+hs(i+50)*90,y=((hs(i+9)*1920-t*sp)%1920+1920)%1920;e.style.width=e.style.height=sz+'px';e.style.left=(hs(i+20)*1080+Math.sin(t+i)*20)+'px';e.style.top=y+'px';e.style.opacity=.12+hs(i+70)*.35}
+ let fl=0;SC.forEach((s,i)=>{const el=$('s'+i),vis=t>=s.t0&&t<s.t1;if(i&&t>=s.t0)fl=Math.max(fl,(1-p(t,s.t0,.24))*.32);
+  el.style.opacity=vis?Math.min(p(t,s.t0,.16),i<SC.length-1?1-p(t,s.t1-.12,.12):1):0;el.style.transform=vis?`scale(${1.08-.08*eo(p(t,s.t0,.32*BEAT))+(i<SC.length-1?.05*p(t,s.t1-.12,.12):0)})`:'none';if(vis)R[i](t)});
+ $('flash').style.opacity=fl;
+ let ci=-1;for(let i=0;i<chunks.length;i++){if(t>=W[chunks[i].w[0]][1]-.06&&t<chunks[i].end-.03)ci=i}
+ const cap=$('cap');if(ci<0){cap.style.opacity=0;lastChunk=-1}else{if(ci!==lastChunk){cap.innerHTML=chunks[ci].w.map(i=>`<span data-i="${i}">${W[i][0]}</span>`).join('');lastChunk=ci}
+  cap.style.opacity=1;cap.style.transform=`scale(${.9+.1*back(p(t,W[chunks[ci].w[0]][1]-.06,.2*BEAT))})`;
+  cap.querySelectorAll('span').forEach(sp=>{const w=W[+sp.dataset.i],on=t>=w[1]-.04,act=on&&t<w[2]+.08;sp.className=act?'act':on?'on':'';sp.style.transform=act?'scale(1.08) rotate(-1.5deg)':'none'})}
+}
+window.render=render;render(0);
+</script></body></html>

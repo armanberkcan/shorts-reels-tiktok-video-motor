@@ -1,0 +1,7 @@
+// scene 'donut': builds DOM once into d, pushes a pure render step R.push(t=>...). Fields: see references/sahneler.md
+SCENES.donut=(s,si,d,id,chipH,chipR)=>{
+  const C=2*Math.PI*120;
+  d.innerHTML=chipH+s.rings.map((r,i)=>`<div class="abs glass" id="${id('g'+i)}" style="left:70px;top:${400+i*410}px;width:940px;height:380px;display:flex;align-items:center;gap:30px;padding:0 40px;border-color:${r.color}"><svg width="300" height="300" viewBox="-150 -150 300 300" style="flex:none"><circle r="120" fill="none" stroke="color-mix(in srgb,var(--fg) 12%,transparent)" stroke-width="44"/><circle r="120" fill="none" stroke="${r.color}" stroke-width="44" stroke-linecap="round" stroke-dasharray="${C}" id="${id('a'+i)}" transform="rotate(-90)"/><text id="${id('x'+i)}" text-anchor="middle" y="22" font-weight="900" font-size="64" fill="var(--fg)" style="font-family:var(--svg-font,Poppins);display:${r.noCenter?'none':'block'}"></text></svg><div><div style="font-weight:900;font-size:92px;line-height:1;color:${r.color};white-space:nowrap">${r.show}</div><div style="font-weight:700;font-size:44px;line-height:1.15;margin-top:10px">${r.label}</div><div style="font-size:32px;color:var(--muted);margin-top:8px">${r.sub||''}</div></div></div>`).join('');
+  const ts=s.rings.map(r=>T(s,r.at));
+  R.push(t=>{chipR(t);s.rings.forEach((r,i)=>{rise($(id('g'+i)),t,ts[i]-.3,.35,0,i%2?600:-600);const k=eo(p(t,ts[i]-.1,1.1));$(id('a'+i)).setAttribute('stroke-dashoffset',C*(1-r.pct/100*k));$(id('x'+i)).textContent='%'+Math.round(r.pct*k)})});
+};
