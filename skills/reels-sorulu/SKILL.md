@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Soru akışı → `brief.json` → kaynaklı senaryo → ses → sese kelime kelime oturan HTML animasyonu (`assets/engine.html` + `assets/scenes/<tur>.js`; Playwright kare çeker, ffmpeg birleştirir) → tek MP4.
 
-**Motor kökü (`$M`):** bu klasörün iki üstü; junction/sembolik bağla kuruluysa gerçek yol: `M="$(cd -P "<bu klasör>/../.." && pwd)"`. Aşağıdaki yollar `$M`'e göredir.
+**Motor kökü (`$M`):** bu klasörün iki üstü; junction/sembolik bağla kuruluysa önce bağı çöz, sonra çık: `M="$(cd -P "<bu klasör>" && cd ../.. && pwd)"` (`cd -P "<bu klasör>/../.."` bağı çözmeden `~/.claude`'a çıkar). Aşağıdaki yollar `$M`'e göredir.
 
 **Ayrıntı gerekince oku:** `references/cfg-sema.md` (cfg.js, zaman anahtarları, platform, dil), `references/sahneler.md` (sahne türleri), `references/sorun-giderme.md`. Örnekler: `$M/examples/`.
 
