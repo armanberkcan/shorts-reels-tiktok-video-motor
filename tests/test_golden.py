@@ -7,7 +7,9 @@
 import glob, os, shutil, subprocess, sys
 K = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 GOLD, OUT = os.path.join(K, 'tests', 'golden'), os.path.join(K, 'tests', '_golden_out')
-FF = os.path.join(K, 'tools', 'ffmpeg', 'bin', 'ffmpeg')
+# same rule as scripts/lib.sh: tools/ffmpeg/bin first, then PATH
+YOL = os.path.join(K, 'tools', 'ffmpeg', 'bin') + os.pathsep + os.environ.get('PATH', '')
+FF = shutil.which('ffmpeg', path=YOL) or sys.exit("HATA: ffmpeg bulunamadı: tools/ffmpeg/bin/ altına koy ya da PATH'e ekle (README Kurulum 3)")
 PIX_TOL, MAX_FRAC = 24, 0.001
 
 def run(*a):

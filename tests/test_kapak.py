@@ -4,7 +4,10 @@
 import os, shutil, subprocess, sys
 K = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 T = os.path.join(K, 'tests', '_tmp_kapak')  # fixed, overwritten each run: no deleting
-FP = os.path.join(K, 'tools', 'ffmpeg', 'bin', 'ffprobe')
+# same rule as scripts/lib.sh: tools/ffmpeg/bin first, then PATH
+YOL = os.path.join(K, 'tools', 'ffmpeg', 'bin') + os.pathsep + os.environ.get('PATH', '')
+FF, FP = (shutil.which(n, path=YOL) for n in ('ffmpeg', 'ffprobe'))
+if not (FF and FP): sys.exit("HATA: ffmpeg/ffprobe bulunamadı: tools/ffmpeg/bin/ altına koy ya da PATH'e ekle (README Kurulum 3)")
 BASH = shutil.which('bash')
 
 def hazirla(seri, ad, tema, md, robot='', marka='', seriler=None):
@@ -24,7 +27,7 @@ def hazirla(seri, ad, tema, md, robot='', marka='', seriler=None):
 bad = 0
 os.makedirs(T, exist_ok=True); SL = os.path.join(T, 'seriler_ornek.json'); open(SL, 'w', encoding='utf-8').write('{"ornek-seri": "AI"}')  # local series table stand-in
 P = os.path.join(T, 'robot.png')  # stand-in brand image made at run time (no image in the repo)
-subprocess.run([os.path.join(K, 'tools', 'ffmpeg', 'bin', 'ffmpeg'), '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=white@0.8:s=440x400,format=rgba', '-frames:v', '1', P], check=True)
+subprocess.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=white@0.8:s=440x400,format=rgba', '-frames:v', '1', P], check=True)
 M = 'Örnek Marka'  # stand-in brand: the real one lives only in the git-ignored marka.ad
 for seri, ad, tema, rozet, robot, marka in (('ornek-seri', 'varsayilan', None, f'{M} · AI', '', M), ('bilinmeyen-seri', 'haber', 'haber', M, '', M),
                                             ('ornek-seri', 'robotlu', None, 'AI', P, ''), ('bilinmeyen-seri', 'robot-yok', None, 'yok', P + '.yok', '')):
