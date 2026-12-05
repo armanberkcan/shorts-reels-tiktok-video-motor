@@ -18,7 +18,7 @@ def hazirla(d, ek, script=None):
 with tempfile.TemporaryDirectory() as d:
     k, o = hazirla(d, "platform:'tiktok',")
     assert k == 0 and 'sigmiyor' not in o and 'cakisiyor (TikTok)' not in o, o  # scene layer shrinks above the higher caption
-    f = os.path.join(d, 'cfg.js'); c = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(c.replace('tagY:1150', 'tagY:1450'))
+    f = os.path.join(d, 'cfg.js'); c = open(f, encoding='utf-8').read(); open(f, 'w', encoding='utf-8').write(c.replace('tagY:1100', 'tagY:1450'))
     r = run('node', os.path.join(K, 'scripts', 'probe.js'), d); o = r.stdout + r.stderr  # tag pushed into the caption: error, not a warning
     assert r.returncode == 1 and re.search(r"sahne 3 \(robot\): tg (alt yaziyla cakisiyor|platform alt guvenli siniri asiyor) .*TikTok", o), o
     js = open(os.path.join(d, 'words.js'), encoding='utf-8').read()
