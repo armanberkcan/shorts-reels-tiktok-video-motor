@@ -1,5 +1,5 @@
 # python tests/test_kapak.py -> scripts/kapak.sh on examples/robot (default look and tema 'haber'; badge = local brand (REELS_MARKA) + series table (+ REELS_SERILER / seriler.local.json), missing parts dropped, none -> 'rozet: yok'): kapak.jpg is 1080x1920 JPEG <8 MB;
-# instagram.md without "## Kapak metni" text -> error, no kapak.jpg. Brand robot (REELS_ROBOT): generated PNG -> 'robot: var'; empty or missing path -> cover without robot.
+# instagram.md without "## Kapak metni" text -> error, no kapak.jpg. Brand robot (REELS_ROBOT): generated PNG -> 'robot: var'; empty, missing or non-PNG path -> cover without robot.
 # Safe-zone fit is asserted inside film.js (kapak mode).
 import os, shutil, subprocess, sys
 K = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -30,7 +30,8 @@ P = os.path.join(T, 'robot.png')  # stand-in brand image made at run time (no im
 subprocess.run([FF, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'color=c=white@0.8:s=440x400,format=rgba', '-frames:v', '1', P], check=True)
 M = 'Örnek Marka'  # stand-in brand: the real one lives only in the git-ignored marka.ad
 for seri, ad, tema, rozet, robot, marka in (('ornek-seri', 'varsayilan', None, f'{M} · AI', '', M), ('bilinmeyen-seri', 'haber', 'haber', M, '', M),
-                                            ('ornek-seri', 'robotlu', None, 'AI', P, ''), ('bilinmeyen-seri', 'robot-yok', None, 'yok', P + '.yok', '')):
+                                            ('ornek-seri', 'robotlu', None, 'AI', P, ''), ('bilinmeyen-seri', 'robot-yok', None, 'yok', P + '.yok', ''),
+                                            ('bilinmeyen-seri', 'robot-png-degil', None, 'yok', os.path.abspath(__file__), '')):
     d, r = hazirla(seri, ad, tema, '# x\n\n## Kapak metni\nRobot kolu\nnasıl öğrenir?\n\n## Ek öneri\nyok\n', robot, marka)
     if ('robot: var' in r.stdout.splitlines()) != (robot == P): print(f'!! {ad}: robot {r.stdout!r}'); bad = 1
     j = os.path.join(d, 'kapak.jpg')

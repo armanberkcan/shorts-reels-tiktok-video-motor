@@ -15,8 +15,11 @@ const path = require('path'), fs = require('fs'), { pathToFileURL } = require('u
     const yol = path.join(__dirname, '..', 'marka.yol'), adf = path.join(__dirname, '..', 'marka.ad');
     marka = process.env.REELS_MARKA ?? (fs.existsSync(adf) ? fs.readFileSync(adf, 'utf8').trim() : '');  // local brand name, never in the repo; empty = none
     const rp = process.env.REELS_ROBOT ?? (fs.existsSync(yol) ? fs.readFileSync(yol, 'utf8').trim() : '');
-    if (rp && fs.existsSync(rp)) robot = 'data:image/png;base64,' + fs.readFileSync(rp).toString('base64');
-    else if (rp) console.error('UYARI: marka robotu bulunamadı, robotsuz kapak: ' + rp);
+    if (rp && fs.existsSync(rp)) {  // local file of unknown content: PNG signature + 10 MB cap before it goes into the page
+      const buf = fs.statSync(rp).size <= 10e6 ? fs.readFileSync(rp) : null;
+      if (buf && buf.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) robot = 'data:image/png;base64,' + buf.toString('base64');
+      else console.error('UYARI: marka robotu PNG değil ya da 10 MB üstü, robotsuz kapak: ' + rp);
+    } else if (rp) console.error('UYARI: marka robotu bulunamadı, robotsuz kapak: ' + rp);
   }
   const b = await chromium.launch({ channel: 'chrome' });
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
@@ -53,7 +56,7 @@ const path = require('path'), fs = require('fs'), { pathToFileURL } = require('u
         z.appendChild(r); els.push(r);
       }
       document.getElementById('stage').appendChild(z);
-      if (robot) await els[2].decode();
+      if (robot) try { await els[2].decode(); } catch { return 'marka robotu görseli çözülemedi (bozuk PNG?)'; }
       const out = () => els.some(e => { const r = e.getBoundingClientRect(); return r.left < 90 || r.right > 990 || r.top < 420 || r.bottom > 1500; });
       for (let s = 170; s >= 60; s -= 4) { h.style.fontSize = s + 'px'; if (!out()) return ''; }
       return 'kapak metni / seri adı güvenli bölgeye (x 90-990, y 420-1500) sığmıyor, metni kısalt';
