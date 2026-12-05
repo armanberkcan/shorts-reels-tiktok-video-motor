@@ -28,8 +28,7 @@ desktop.ini
 !tests/golden/**/*.jpg
 tests/_golden_out/
 tests/_tmp_kapak/
-# Yerel marka ayarları: görsel yolu ve marka adı (kişisel, depoya girmez)
-marka.yol
+# Yerel marka adı (kişisel, depoya girmez)
 marka.ad
 # Yerel seri rozetleri: {"klasör": "rozet"} (kişisel, depoya girmez)
 seriler.local.json

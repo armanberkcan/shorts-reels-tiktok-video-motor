@@ -15,8 +15,8 @@ Claude Code skill'i (`/reels-sorulu`) önce konu, amaç, kitle, platform, ton, k
 
 ## Ses ve anahtarlar
 - Motor hiçbir API anahtarı okumaz. Seslendirme için Claude'a **kendi** ElevenLabs bağlayıcınızı bağlayın (kredi sizin hesabınızdan) ya da kendi MP3'ünüzü video dizinine koyun.
-- Anahtar, ses kimliği, marka görseli depoya girmez (`.gitignore`). Kişisel ayarlar yalnız yerel dosya/ortam değişkeni:
-  `marka.ad` / `REELS_MARKA` (kapak rozet adı), `marka.yol` / `REELS_ROBOT` (şeffaf PNG yolu), `seriler.local.json` / `REELS_SERILER` (`{"klasör": "rozet"}`).
+- Anahtar, ses kimliği, marka adı depoya girmez (`.gitignore`). Kişisel ayarlar yalnız yerel dosya/ortam değişkeni:
+  `marka.ad` / `REELS_MARKA` (kapak rozet adı), `seriler.local.json` / `REELS_SERILER` (`{"klasör": "rozet"}`).
 
 ## Kullanım (elle)
 ```bash
