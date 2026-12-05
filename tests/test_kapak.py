@@ -29,7 +29,7 @@ os.makedirs(T, exist_ok=True); SL = os.path.join(T, 'seriler_ornek.json'); open(
 M = 'Örnek Marka'  # stand-in brand: the real one lives only in the git-ignored marka.ad
 for seri, ad, tema, rozet, marka in (('ornek-seri', 'varsayilan', None, f'{M} · AI', M), ('bilinmeyen-seri', 'haber', 'haber', M, M),
                                      ('ornek-seri', 'markasiz', None, 'AI', ''), ('bilinmeyen-seri', 'rozetsiz', None, 'yok', '')):
-    d, r = hazirla(seri, ad, tema, '# x\n\n## Kapak metni\nRobot kolu\nnasıl öğrenir?\n\n## Ek öneri\nyok\n', marka)
+    d, r = hazirla(seri, ad, tema, '# x\n\n## Kapak metni\nYapay zekâ haberi\nnasıl okunur?\n\n## Ek öneri\nyok\n', marka)
     j = os.path.join(d, 'kapak.jpg')
     if f'rozet: {rozet}' not in r.stdout.splitlines(): print(f'!! {ad}: rozet {r.stdout!r}'); bad = 1
     if r.returncode or not os.path.exists(j): print(f'!! {ad}: {r.stderr[-400:]}'); bad = 1; continue
