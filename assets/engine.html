@@ -87,7 +87,8 @@ const norm=s=>s.toLocaleLowerCase(DIL);
 const bare=s=>norm(s).replace(/[^\p{L}\p{N}%]/gu,'');
 function wi(key,from=0){let [k,n]=String(key).split('#');n=+(n||1);const exact=k.endsWith('$');k=norm(exact?k.slice(0,-1):k);for(let i=from;i<W.length;i++){const w=W[i][0];if((exact?bare(w)===k:norm(w).startsWith(k))&&--n===0)return i}throw new Error('word not found: '+key)}
 const keys=(o,out=[])=>{for(const k in o){const v=o[k];if(v&&typeof v==='object')keys(v,out);else if(typeof v==='string'&&(k==='at'||k==='until'||k==='punchFrom'||/At$/.test(k)))out.push(v)}return out};
-let cursor=0;SC.forEach((s,i)=>{try{s.i0=i===0?0:wi(s.from,cursor+1)}catch(e){throw new Error(`sahne ${i} (${s.type}) from:'${s.from}' bulunamadi; from, onceki sahnenin son anahtar kelimesinden sonra gelmeli`)}cursor=s.i0;for(const k of keys(s)){try{cursor=Math.max(cursor,wi(k,s.i0))}catch(e){}}s.t0=i===0?0:W[s.i0][1]-.12});
+// older cfgs count from:'X#n' after the previous scene's from (keys did not move the cursor then): fallback keeps them opening
+let cursor=0;SC.forEach((s,i)=>{try{s.i0=i===0?0:(()=>{try{return wi(s.from,cursor+1)}catch(e){return wi(s.from,SC[i-1].i0+1)}})()}catch(e){throw new Error(`sahne ${i} (${s.type}) from:'${s.from}' bulunamadi; from, onceki sahnenin son anahtar kelimesinden sonra gelmeli`)}cursor=s.i0;for(const k of keys(s)){try{cursor=Math.max(cursor,wi(k,s.i0))}catch(e){}}s.t0=i===0?0:W[s.i0][1]-.12});
 SC.forEach((s,i)=>{s.t1=i<SC.length-1?SC[i+1].t0:DUR;s.i1=i<SC.length-1?SC[i+1].i0:W.length});
 const T=(s,key)=>typeof key==='number'?s.t0+key:W[wi(key,s.i0)][1];
 const I={check:'<path d="M8 25l11 11L40 13"/>',x:'<path d="M12 12l24 24M36 12L12 36"/>',warn:'<path d="M24 6L4 41h40zM24 19v11M24 35v1"/>',

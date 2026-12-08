@@ -1,7 +1,7 @@
 # python tests/test_kapak.py -> scripts/kapak.sh on examples/robot (default look and tema 'haber'; badge = local brand (REELS_MARKA) + series table (+ REELS_SERILER / seriler.local.json), missing parts dropped, none -> 'rozet: yok'): kapak.jpg is 1080x1920 JPEG <8 MB;
 # instagram.md without "## Kapak metni" text -> error, no kapak.jpg.
 # Safe-zone fit is asserted inside film.js (kapak mode).
-import os, shutil, subprocess, sys
+import os, shutil, subprocess, sys, tempfile
 K = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 T = os.path.join(K, 'tests', '_tmp_kapak')  # fixed, overwritten each run: no deleting
 # same rule as scripts/lib.sh: tools/ffmpeg/bin first, then PATH
@@ -41,5 +41,10 @@ for sj, rozet in ((J, 'Yerel'), (os.path.abspath(__file__), 'yok')):  # broken f
     if r.returncode or f'rozet: {rozet}' not in r.stdout.splitlines(): print(f'!! yerel seri {rozet}: {r.stdout!r} {r.stderr[-300:]}'); bad = 1
 d, r = hazirla('ornek-seri', 'metinsiz', None, '# x\n\n## Kapak metni\n\n## Ek öneri\nyok\n')
 if r.returncode == 0 or 'Kapak metni' not in r.stderr or os.path.exists(os.path.join(d, 'kapak.jpg')): print('!! metinsiz: hata vermedi'); bad = 1
+with tempfile.TemporaryDirectory() as t:  # instagram.md that is a folder: clear error, no EISDIR crash
+    for f in ('index.html', 'words.js'): shutil.copyfile(os.path.join(d, f), os.path.join(t, f))
+    os.makedirs(os.path.join(t, 'instagram.md'))
+    r = subprocess.run([BASH, os.path.join(K, 'scripts', 'kapak.sh'), t], capture_output=True, text=True, encoding='utf-8')
+    if r.returncode == 0 or 'EISDIR' in r.stderr or 'Kapak metni' not in r.stderr: print(f'!! instagram.md klasor: {r.stderr[-300:]}'); bad = 1
 print('kapak: ' + ('HATA' if bad else 'ok'))
 sys.exit(bad)

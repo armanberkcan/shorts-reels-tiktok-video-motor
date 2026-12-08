@@ -3,16 +3,17 @@
 const { chromium } = require('playwright-core');
 const { spawn } = require('child_process');
 const path = require('path'), fs = require('fs'), { pathToFileURL } = require('url');
+const dosya = p => fs.statSync(p, { throwIfNoEntry: false })?.isFile();  // a folder at a file path must not crash with EISDIR
 (async () => {
   const [dir, mode, ...a] = process.argv.slice(2);
   let kapak, marka = '';
   if (mode === 'kapak') {
     const md = path.resolve(dir, 'instagram.md');
-    const m = fs.existsSync(md) && /^## Kapak metni[ \t]*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(fs.readFileSync(md, 'utf8'));
+    const m = dosya(md) && /^## Kapak metni[ \t]*\r?\n([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(fs.readFileSync(md, 'utf8'));
     kapak = m && m[1].trim();
     if (!kapak) { console.error(`HATA: kapak metni yok: ${md} içinde "## Kapak metni" başlığı altına metin yaz`); process.exit(1); }
     const adf = path.join(__dirname, '..', 'marka.ad');
-    marka = process.env.REELS_MARKA ?? (fs.existsSync(adf) ? fs.readFileSync(adf, 'utf8').trim() : '');  // local brand name, never in the repo; empty = none
+    marka = process.env.REELS_MARKA ?? (dosya(adf) ? fs.readFileSync(adf, 'utf8').trim() : '');  // local brand name, never in the repo; empty = none
   }
   const b = await chromium.launch({ channel: 'chrome' });
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
