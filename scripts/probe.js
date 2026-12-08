@@ -32,5 +32,5 @@ if(sc){for(let fr=0;fr/30<sc[sc.length-1][2];fr++){const t=fr/30;await pg.evalua
     document.querySelectorAll(`#s${si} [data-fit]:not([data-fit*=".line"])`).forEach(e=>{const f=parseFloat(e.style.fontSize),f0=+e.dataset.f0;if(f<f0*.75)w.push(`sahne ${si} (${s.type}): ${e.dataset.fit.split('.').pop()} istenen puntonun %${Math.round(f/f0*100)}'ine kuculdu (${Math.round(f)}/${Math.round(f0)} px); metni kisalt`)});
     if(s.type==='robot')s.calls.forEach((c,i)=>{const e=$(`s${si}_k${i}`).querySelector('.l'),n=Math.round(e.offsetHeight/parseFloat(getComputedStyle(e).lineHeight));if(n>2)w.push(`sahne ${si} (robot): kutu ${i} "${c.label}" ${n} satir; kisalt (en fazla 2)`)})});return w}))}
 const pf=await pg.evaluate(()=>window.PF&&[PF.ad,PF.sureMax,DUR]);if(pf&&pf[2]>pf[1])warn.push(`video ${pf[2]} sn, ${pf[0]} siniri ${pf[1]} sn`);
-const fw=await pg.evaluate(()=>window.FIT_WARN||[]);if(fw.length)errs.push('sigmiyor: '+fw.join(' '));
+warn.push(...await pg.evaluate(()=>window.FROM_WARN||[]));const fw=await pg.evaluate(()=>window.FIT_WARN||[]);if(fw.length)errs.push('sigmiyor: '+fw.join(' '));
 console.log(dir,JSON.stringify(sc),errs.slice(0,8));warn.forEach(w=>console.log('UYARI: '+w));await b.close();if(errs.length||!sc)process.exitCode=1})();
