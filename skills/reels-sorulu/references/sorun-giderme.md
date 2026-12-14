@@ -2,7 +2,7 @@
 
 ## Probe çıktısı
 - **Hata / `sigmiyor:`** → hat o dizinde durur, eski `sheet.jpg` yerinde kalır. `cfg.js` sözdizimi hatasında dosya:satır ve satırın kendisi yazılır.
-- **`UYARI:`** (durmaz; görsel yalnız sahne sonunu gösterdiği için zamanlamayı probe tarar): başlıktan sonraki ilk öğe sahneye >2 sn geç giriyor ya da bir öğe sahne bitimine <0,6 sn (hook `p2` için <0,8 sn) kala giriyor → ilgili `...At` kelimesini öne al. Ayrıca: `tag`/`stamp` robotla, bilgi kutusuyla ya da alt yazıyla çakışıyor → `tagX/tagY`, `stampX/stampY` değiştir; cta satırı istenen puntonun %75'inin altına küçüldü → metni iki satıra böl; robot kutu etiketi 2 satırı geçiyor → kısalt.
+- **`UYARI:`** (durmaz; görsel yalnız sahne sonunu gösterdiği için zamanlamayı probe tarar): başlıktan sonraki ilk öğe sahneye >2 sn geç giriyor ya da bir öğe sahne bitimine <0,6 sn (hook `p2` için <0,8 sn) kala giriyor → ilgili `...At` kelimesini öne al. Ayrıca: `tag`/`stamp` robotla, bilgi kutusuyla, versus değer yazısıyla ya da alt yazıyla çakışıyor → `tagX/tagY`, `stampX/stampY` değiştir; cta satırı istenen puntonun %75'inin altına küçüldü → metni iki satıra böl; robot kutu etiketi 2 satırı geçiyor → kısalt.
 - **`gorunme:`** her sahnede öğelerin ekranda kaldığı süre (sn, öğe kimliği: `p2` = hook vurgusu); elle kelime zamanı dökmeye gerek yok.
 - Tahmini zamanlamayla onaylanmış olsa da ses gelince kontrol görseline yeniden bak; gerçek zamanlama taşma/geç giriş getirebilir.
 
