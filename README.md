@@ -1,45 +1,47 @@
 # Shorts/Reels/TikTok Video Motor
 
+English | [Türkçe](README.tr.md)
+
 [![License: MIT](https://img.shields.io/github/license/armanberkcan/shorts-reels-tiktok-video-motor)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/armanberkcan/shorts-reels-tiktok-video-motor)](https://github.com/armanberkcan/shorts-reels-tiktok-video-motor/releases)
 
-<img src="assets/demo.gif" width="270" alt="Demo: motorla üretilmiş örnek Reels videosundan 9 saniyelik kesit">
+<img src="assets/demo.gif" width="270" alt="Demo: 9-second clip from a sample Reels video made with the engine">
 
-1080x1920 kısa video (Instagram Reels / YouTube Shorts / TikTok) motoru: sorular → `cfg.js` + seslendirme → HTML sahneler → MP4.
-Claude Code skill'i (`/reels-sorulu`) önce konu, amaç, kitle, platform, ton, kanca, CTA ve sesi sorar; motor bu seçime göre çalışır.
+An engine for 1080x1920 short videos (Instagram Reels / YouTube Shorts / TikTok): questions → `cfg.js` + voiceover → HTML scenes → MP4.
+The Claude Code skill (`/reels-sorulu`) first asks for the topic, goal, audience, platform, tone, hook, CTA and voice; the engine then runs on those choices.
 
-## Kurulum
-1. Gerekenler: Node.js, Python 3, Google Chrome, Git (Windows'ta Git Bash), [Claude Code](https://claude.com/claude-code), [gitleaks](https://github.com/gitleaks/gitleaks) (PATH'te ya da `GITLEAKS=<yol>`; `kontrol.sh` ve pre-commit kullanır).
-2. `npm ci` (yalnız `playwright-core`; tarayıcı indirmez, kurulu Chrome'u kullanır).
-3. ffmpeg: `tools/ffmpeg/bin/` altında ya da PATH'te `ffmpeg` ve `ffprobe` olmalı (Windows: gyan.dev "essentials" arşivini `tools/ffmpeg/` olarak aç); yoksa betikler açık mesajla durur.
-   - Yazı tipi (isteğe bağlı): [Poppins](https://fonts.google.com/specimen/Poppins) (SIL OFL 1.1) sisteme kurulursa kullanılır, yoksa Inter / sans-serif. Görsel regresyon referansları (`tests/golden`) Poppins'siz üretildi; Poppins kuruluysa farkı referans hatası sayma.
-4. Skill'i bağla (kopya değil; motor kökünü bağın gerçek yolundan bulur):
-   - Windows: `mklink /J "%USERPROFILE%\.claude\skills\reels-sorulu" "<depo>\skills\reels-sorulu"`
-   - macOS/Linux: `ln -s "<depo>/skills/reels-sorulu" ~/.claude/skills/reels-sorulu`
-5. Claude Code'da `/reels-sorulu` yaz. Skill yalnız elle çağrılınca çalışır (`disable-model-invocation`).
+## Setup
+1. Requirements: Node.js, Python 3, Google Chrome, Git (Git Bash on Windows), [Claude Code](https://claude.com/claude-code), [gitleaks](https://github.com/gitleaks/gitleaks) (on PATH or via `GITLEAKS=<path>`; used by `kontrol.sh` and the pre-commit hook).
+2. `npm ci` (only `playwright-core`; it downloads no browser and uses your installed Chrome).
+3. ffmpeg: `ffmpeg` and `ffprobe` must be under `tools/ffmpeg/bin/` or on PATH (Windows: extract the gyan.dev "essentials" archive as `tools/ffmpeg/`); otherwise the scripts stop with a clear message.
+   - Font (optional): if [Poppins](https://fonts.google.com/specimen/Poppins) (SIL OFL 1.1) is installed on the system it is used, otherwise Inter / sans-serif. The visual regression references (`tests/golden`) were generated without Poppins; if Poppins is installed, don't treat the difference as a reference failure.
+4. Link the skill (a link, not a copy; the engine finds its root from the link's real path):
+   - Windows: `mklink /J "%USERPROFILE%\.claude\skills\reels-sorulu" "<repo>\skills\reels-sorulu"`
+   - macOS/Linux: `ln -s "<repo>/skills/reels-sorulu" ~/.claude/skills/reels-sorulu`
+5. Type `/reels-sorulu` in Claude Code. The skill only runs when invoked manually (`disable-model-invocation`).
 
-## Ses ve anahtarlar
-- Motor hiçbir API anahtarı okumaz. Seslendirme için Claude'a **kendi** ElevenLabs bağlayıcınızı bağlayın (kredi sizin hesabınızdan) ya da kendi MP3'ünüzü video dizinine koyun.
-- Anahtar, ses kimliği, marka adı depoya girmez (`.gitignore`). Kişisel ayarlar yalnız yerel dosya/ortam değişkeni:
-  `marka.ad` / `REELS_MARKA` (kapak rozet adı), `seriler.local.json` / `REELS_SERILER` (`{"klasör": "rozet"}`).
+## Voice and keys
+- The engine reads no API keys. For voiceover, connect **your own** ElevenLabs connector to Claude (credits come from your account), or put your own MP3 in the video directory.
+- Keys, voice IDs and brand names never enter the repo (`.gitignore`). Personal settings live only in local files / environment variables:
+  `marka.ad` / `REELS_MARKA` (cover badge name), `seriler.local.json` / `REELS_SERILER` (`{"folder": "badge"}`).
 
-## Kullanım (elle)
+## Usage (manual)
 ```bash
-python scripts/brief.py <dizin>/brief.json   # cevaplar -> cfg alanları, süre, senaryo bütçesi
-bash scripts/reels.sh -k <dizin>              # kontrol görseli sheet.jpg
+python scripts/brief.py <dizin>/brief.json   # answers -> cfg fields, duration, script budget
+bash scripts/reels.sh -k <dizin>              # preview sheet sheet.jpg
 bash scripts/reels.sh <dizin>                 # final.mp4
-bash scripts/kapak.sh <dizin>                 # kapak.jpg (metin: instagram.md "## Kapak metni")
+bash scripts/kapak.sh <dizin>                 # kapak.jpg (cover; text from instagram.md "## Kapak metni")
 ```
-- Platform: cfg `platform:'reels'|'shorts'|'tiktok'` → altyazı yeri, sahne katmanı altyazının üstüne sığacak kadar küçülür; güvenli alt sınırı aşan ya da altyazıyla 0,3 sn+ çakışan öğe **hata** (render durur), süre sınırı uyarı (`assets/platformlar.json`).
-  Platform değerleri reklam rehberi ve sektör kaynaklarına dayanır; organik video için resmi piksel değeri yayımlanmıyor. Kaynaklar: [Meta Reels reklamları](https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads) (alt %35), [YouTube Shorts süresi](https://support.google.com/youtube/answer/15424877?hl=en) (3 dk), [Google güvenli alan şablonu](https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf), [TikTok TopView](https://ads.tiktok.com/help/article/tiktok-reservation-topview?lang=en), [Socialync TikTok](https://www.socialync.io/tools/safe-zones/tiktok) (sektör). Belirsiz değerler dosyada `shortcut:` notuyla işaretli.
-- Dil: cfg `dil:'tr'|'en'` (varsayılan `tr`).
-- Tema: cfg `tema:'haber'|'neon'|'sade'` (`assets/themes/`). Öncelik: motor varsayılanı < tema < cfg `theme:{...}`.
-- 3B sahne (isteğe bağlı): Three.js tabanlı tür kullanan videoya three.js kendiliğinden gömülür ve WebGL ekran kartsız (SwiftShader) çizilir; kullanmayan için ek kurulum yok. Sözleşme: `references/sahneler.md` "3B sahne türü".
-- Ayrıntı: `skills/reels-sorulu/references/`. Örnekler: `examples/`.
+- Platform: cfg `platform:'reels'|'shorts'|'tiktok'` → sets the caption position, and the scene layer shrinks to fit above the captions; an element that crosses the safe bottom limit or overlaps captions for 0.3 s or more is an **error** (render stops), while the duration limit is a warning (`assets/platformlar.json`).
+  Platform values are based on ad guidelines and industry sources; no official pixel values are published for organic video. Sources: [Meta Reels ads](https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads) (bottom 35%), [YouTube Shorts length](https://support.google.com/youtube/answer/15424877?hl=en) (3 min), [Google safe zone template](https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf), [TikTok TopView](https://ads.tiktok.com/help/article/tiktok-reservation-topview?lang=en), [Socialync TikTok](https://www.socialync.io/tools/safe-zones/tiktok) (industry). Uncertain values are marked in the file with a `shortcut:` note.
+- Language: cfg `dil:'tr'|'en'` (default `tr`).
+- Theme: cfg `tema:'haber'|'neon'|'sade'` (`assets/themes/`). Precedence: engine default < theme < cfg `theme:{...}`.
+- 3D scene (optional): videos that use a Three.js-based scene type get three.js embedded automatically, and WebGL renders without a GPU (SwiftShader); videos that don't use it need no extra setup. Contract: `references/sahneler.md` "3B sahne türü".
+- Details: `skills/reels-sorulu/references/`. Examples: `examples/`.
 
-## Katkı ve kontrol
-- Katkı akışı: [CONTRIBUTING.md](CONTRIBUTING.md); yeni sahne türü: [KATKI.md](KATKI.md).
-- Kontrol: `bash kontrol.sh` (Windows: `Kontrol.bat`): testler, görsel regresyon, sözdizimi, `.bat` güvenlik satırı, gitleaks, npm audit.
+## Contributing and checks
+- Contribution workflow: [CONTRIBUTING.md](CONTRIBUTING.md); new scene type: [KATKI.md](KATKI.md).
+- Checks: `bash kontrol.sh` (Windows: `Kontrol.bat`): tests, visual regression, syntax, `.bat` safety line, gitleaks, npm audit.
 
-## Lisans
-MIT ([LICENSE](LICENSE)). Uyarlanan tema token'ları Apache-2.0: [NOTICE](NOTICE).
+## License
+MIT ([LICENSE](LICENSE)). Adapted theme tokens are Apache-2.0: [NOTICE](NOTICE).
