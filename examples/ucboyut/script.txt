@@ -1,0 +1,1 @@
+[curious] Bir zarın hep altı yüzü mü olur? [excited] Bu noktalar birleşince ortaya çıkan şekle dikkat et. Her yüzü bir eşkenar üçgen. Bu üçgenlerden tam yirmi tane var. Her köşede beş üçgen buluşuyor. Bu şeklin adı düzgün ikosahedron. [curious] Peki sence bu zarın kaç köşesi var? Tahminini yorumlara yaz.

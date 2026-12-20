@@ -7,6 +7,7 @@ Yerleşim 1080x1920; içerik y=250-1300 arasında, alt yazı y=1335'te. Alt 400 
 | `hook` | Kelime kelime gelen cümle, sonra iki satır dev vurgu (yalnızca ilk sahne) | `punchFrom, punch1, punch2, punch2At, punch2Min, size, size1, size2` (`punch2Min`: vurgu ekranda en az bu kadar sn kalır, varsayılan 0,8; motor `punch2At`'i gerekirse öne çeker) |
 | `list` | Yandan kayan satırlar | `chip, items[{tag veya icon, title, sub, at, color, mark:'x'/'check'}], h, gap, top, stamp, stampAt, stampX, stampY` |
 | `bignum` | Sayarak büyüyen dev rakam | `chip, value, prefix, suffix, numAt, label, labelAt, size, numTop, labelTop, stamp, stampAt` |
+| `ucboyut` | Parçacıklar dönen 3B cismin yüzeyinde toplanır, kamera yaklaşır | `chip, title, titleAt, shape, shapeAt, color, color2, top` (tümü isteğe bağlı, metinler boş, shape ikosa/kup/halka, varsayılan ikosa, shapeAt 0, titleAt shapeAt, gövde var(--a), kenar ve noktalar var(--b), başlık top 1140 px) |
 | `versus` | İki sütun grafiği | `chip, bars[2]{label, value, show, color, icon, at}, stamp, stampAt, stampX, stampY` (`icon` isteğe bağlı: yoksa ikon kutusu çizilmez; stamp varsayılanı etiketlerin altı, y=1205) |
 | `donut` | İki halka grafik | `chip, rings[2]{pct, show, label, sub, color, at, noCenter}` |
 | `columns` | Karşılaştırmalı iki sütun, üçer kutu | `chip, left/right{title, color, at, items[3]{text, icon, at}}` |
