@@ -41,6 +41,7 @@ bash scripts/kapak.sh <dizin>                 # kapak.jpg (cover; text from inst
 
 ## Contributing and checks
 - Contribution workflow: [CONTRIBUTING.md](CONTRIBUTING.md); new scene type: [KATKI.md](KATKI.md).
+- Security reports: [SECURITY.md](SECURITY.md) (private vulnerability reporting).
 - Checks: `bash kontrol.sh` (Windows: `Kontrol.bat`): tests, visual regression, syntax, `.bat` safety line, gitleaks, npm audit.
 
 ## License

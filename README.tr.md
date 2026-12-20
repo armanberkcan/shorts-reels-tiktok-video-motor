@@ -40,7 +40,8 @@ bash scripts/kapak.sh <dizin>                 # kapak.jpg (metin: instagram.md "
 - Ayrıntı: `skills/reels-sorulu/references/`. Örnekler: `examples/`.
 
 ## Katkı ve kontrol
-- Katkı akışı: [CONTRIBUTING.md](CONTRIBUTING.md); yeni sahne türü: [KATKI.md](KATKI.md).
+- Katkı akışı: [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md); yeni sahne türü: [KATKI.md](KATKI.md).
+- Güvenlik bildirimi: [SECURITY.md](SECURITY.md) (özel açık bildirimi).
 - Kontrol: `bash kontrol.sh` (Windows: `Kontrol.bat`): testler, görsel regresyon, sözdizimi, `.bat` güvenlik satırı, gitleaks, npm audit.
 
 ## Lisans

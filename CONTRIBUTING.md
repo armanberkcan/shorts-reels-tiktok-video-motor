@@ -1,20 +1,24 @@
-# Katkı akışı
+# Contributing
 
-1. **İş al.** `IYILESTIRME.md` "Açık" altındaki maddenin başına takma adını yaz (`- [ad] (tarih, video) sorun — çözüm`) ve bunu tek başına commit'le; adı olan maddeye başkası başlamaz.
-2. **Dal aç.** `git switch -c <ad>/<kisa-konu>`; `main`'e doğrudan commit yok.
-3. **Değiştir.** En küçük eksiksiz değişiklik. Yeni sahne türü `assets/scenes/<tur>.js`: adımlar ve kurallar [KATKI.md](KATKI.md); başka türün dosyasına dokunma.
-4. **Test.** `bash kontrol.sh` (Windows: `Kontrol.bat`) yeşil olmalı: birim testler, görsel regresyon (`tests/test_golden.py`), sözdizimi, `.bat` güvenlik satırı, gitleaks, npm audit.
-   - Claude Code Stop hook'u (`.claude/hooks/stop-kontrol.sh`) `kontrol.sh hizli` çalıştırır, yalnız `scripts/`, `assets/`, `tests/` ya da `kontrol.sh` son yeşil koşudan beri değiştiyse; değişiklik yoksa ya da node/python yoksa atlar. Kırmızıysa Claude işe döner.
-   - Görsel fark bilerek yapıldıysa `tests/_golden_out/<örnek>/diff_*.png`'ye bak, sonra `python tests/test_golden.py --guncelle` ve yeni referansları aynı commit'e koy; commit mesajında nedenini yaz.
-   - Referanslar Chrome sürümüne ve yazı tiplerine bağlıdır. Senin makinende değişiklik yapmadan da fark çıkıyorsa referansı güncelleme; sahibine bildir.
-5. **Değişiklik isteği.** Dalı paylaş, açıklamada ne değişti, neden, test çıktısının son satırı (`SONUÇ: TAMAM`) olsun.
-6. **Onay.** Depo sahibi inceler ve birleştirir. Biten maddeyi `IYILESTIRME.md`'den sil.
+Türkçe: [CONTRIBUTING.tr.md](CONTRIBUTING.tr.md). Security issues: see [SECURITY.md](SECURITY.md), not public issues.
 
-## Özel onay gerekenler
-`.githooks/`, `.claude/` (hook'lar, ayarlar), `kontrol.sh`, `Kontrol.bat` ve `scripts/` altındaki betikler makinede komut çalıştırır. Bunlardaki her değişiklik, birleştirilmeden önce **depo sahibinin açık onayından** geçer: ağ erişimi, dosya silme, depo dışına yazma ya da gizli bilgi okuma eklenmez.
+## Issues and pull requests
+1. **Open an issue first** for bugs or ideas (what happened, steps, OS, Node/Python/Chrome versions). Small, obvious fixes can go straight to a PR.
+2. **Branch:** fork, then `git switch -c <name>/<short-topic>`; no direct commits to `main`.
+3. **Change:** the smallest complete change. A new scene type goes in `assets/scenes/<type>.js`; steps and rules in [KATKI.md](KATKI.md). Don't edit other scene types' files.
+4. **Test:** `bash kontrol.sh` (Windows: `Kontrol.bat`) must end with `SONUÇ: TAMAM` (unit tests, visual regression `tests/test_golden.py`, syntax, `.bat` safety line, gitleaks, npm audit).
+   - Intentional visual change: check `tests/_golden_out/<example>/diff_*.png`, run `python tests/test_golden.py --guncelle` and commit the new references with the reason in the commit message.
+   - References depend on Chrome version and fonts. If you get diffs without changing anything, don't update the references; mention it in the PR.
+5. **PR:** describe what changed, why, and paste the last line of the check output.
 
-## Depoya girmeyecekler
-Video içerikleri (senaryo, ses, render), API anahtarları, ses seçimleri, kişisel notlar, `node_modules/`, `tools/` (`.gitignore`'a bak).
+## Changes needing explicit owner approval
+`.githooks/`, `.claude/` (hooks, settings), `kontrol.sh`, `Kontrol.bat` and `scripts/` run commands on the user's machine. No network access, file deletion, writes outside the repo or secret reading may be added there without the owner's explicit approval.
 
-## Kurulum (yeni makine)
-`npm ci` (playwright-core; Chrome kurulu olmalı), ffmpeg essentials'ı `tools/ffmpeg/` altına aç, `git config core.hooksPath .githooks`, gitleaks PATH'te olsun (ya da `GITLEAKS=<yol>`). Yazı tipi: README Kurulum 3. Skill: `skills/reels-sorulu` klasörünü `~/.claude/skills/reels-sorulu`'e junction/sembolik bağla (Windows: `mklink /J`).
+## Never commit
+API keys, tokens, passwords, personal data, voice choices, video content (scripts, audio, renders), `node_modules/`, `tools/` (see `.gitignore`). The pre-commit hook runs gitleaks; don't bypass it with `--no-verify`.
+
+## Setup
+`npm ci` (playwright-core; installed Chrome required), ffmpeg/ffprobe under `tools/ffmpeg/bin/` or on PATH (README Setup step 3), `git config core.hooksPath .githooks`, gitleaks on PATH (or `GITLEAKS=<path>`). Fonts: same step.
+
+## Code style
+Follow the surrounding code: plain Node.js / Python 3 / bash, no new dependencies without a reason, short comments only for the "why". Commit messages may be in English or Turkish.
