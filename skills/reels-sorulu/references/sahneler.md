@@ -30,3 +30,9 @@ Konu mevcut türlere oturmuyorsa `assets/scenes/<tur>.js` dosyası ekle (`SCENES
 - Giriş için hazır yardımcılar: `pop(el,t,an)`, `rise(el,t,an,süre,dy,dx)`, `p(t,an,süre)`, `eo`, `back`.
 - Sahnede 2 saniyeden uzun süre hiçbir şey olmuyorsa bir öğeyi daha erken getir ya da hareket ekle.
 - Gerçek şirket logosu, tanınmış karakter ya da gerçek kişi görseli çizme; düz metin ve genel ikon kullan.
+
+## 3B sahne türü (isteğe bağlı, Three.js)
+Dosyasında `THREE.` geçen tür 3B sayılır. `build.py` three.js'i (`assets/vendor/three.min.js`, r187, MIT) yalnız cfg bu türlerden birini kullanınca `index.html`'e gömer; `film.js`/`probe.js` o sayfada WebGL'i CPU'da (SwiftShader) çizer, ekran kartı gerekmez. 3B'siz videoda hiçbir şey değişmez.
+- Kurulum bir kez; `R.push(t=>{...})` her karede nesne ve kamera durumunu yalnız `t`'den kurar, sonunda `renderer.render(...)`. `THREE.Clock`, `requestAnimationFrame`, `Math.random` yok; rastgelelik `hs(n)`.
+- `WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true})`, `setPixelRatio(1)`, `setSize(1080,1920)`; canvas'a id verme (probe id'li öğelerin güvenli bölgesine bakar). Renk tema token'larından (`tok('a')`), yazı HTML katmanında.
+- Ekran kartsız kare süresi ~0,1 sn (basit sahne, tek işçi); ağır parçacık/post-processing render'ı uzatır. Denetim: `python tests/test_uc.py` (aynı t → aynı kare).

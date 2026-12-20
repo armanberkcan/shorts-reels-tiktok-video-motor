@@ -15,7 +15,9 @@ const dosya = p => fs.statSync(p, { throwIfNoEntry: false })?.isFile();  // a fo
     const adf = path.join(__dirname, '..', 'marka.ad');
     marka = process.env.REELS_MARKA ?? (dosya(adf) ? fs.readFileSync(adf, 'utf8').trim() : '');  // local brand name, never in the repo; empty = none
   }
-  const b = await chromium.launch({ channel: 'chrome' });
+  // 3D pages (build.py inlined three.js): WebGL on the CPU (SwiftShader) -> works without a GPU and gives the same pixels on every machine
+  const uc = dosya(path.resolve(dir, 'index.html')) && fs.readFileSync(path.resolve(dir, 'index.html'), 'utf8').includes('<script id="three">// three.js');
+  const b = await chromium.launch({ channel: 'chrome', args: uc ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const pg = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   const errs = []; pg.on('pageerror', e => errs.push(e.message));  // first page error is the real cause (later ones follow from it)
   await pg.goto(pathToFileURL(path.resolve(dir, 'index.html')).href);

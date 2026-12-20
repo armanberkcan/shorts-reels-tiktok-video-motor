@@ -29,6 +29,7 @@ bash scripts/kapak.sh <dizin>                 # kapak.jpg (metin: instagram.md "
   Platform değerleri reklam rehberi ve sektör kaynaklarına dayanır; organik video için resmi piksel değeri yayımlanmıyor. Kaynaklar: [Meta Reels reklamları](https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/reels-ads) (alt %35), [YouTube Shorts süresi](https://support.google.com/youtube/answer/15424877?hl=en) (3 dk), [Google güvenli alan şablonu](https://services.google.com/fh/files/misc/universalsafezones-youtube.pdf), [TikTok TopView](https://ads.tiktok.com/help/article/tiktok-reservation-topview?lang=en), [Socialync TikTok](https://www.socialync.io/tools/safe-zones/tiktok) (sektör). Belirsiz değerler dosyada `shortcut:` notuyla işaretli.
 - Dil: cfg `dil:'tr'|'en'` (varsayılan `tr`).
 - Tema: cfg `tema:'haber'|'neon'|'sade'` (`assets/themes/`). Öncelik: motor varsayılanı < tema < cfg `theme:{...}`.
+- 3B sahne (isteğe bağlı): Three.js tabanlı tür kullanan videoya three.js kendiliğinden gömülür ve WebGL ekran kartsız (SwiftShader) çizilir; kullanmayan için ek kurulum yok. Sözleşme: `references/sahneler.md` "3B sahne türü".
 - Ayrıntı: `skills/reels-sorulu/references/`. Örnekler: `examples/`.
 
 ## Katkı ve kontrol

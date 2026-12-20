@@ -14,3 +14,6 @@ JS ile hesaplanan easing (cubic-bezier) ve dur-beat çarpanı; altyazı (cap-*) 
 (grid, vig, bl1-3), muted-2, panel token'ları eklendi; sahne şablonlarındaki sabit renkler token'a bağlandı. HeyGen/HyperFrames adı ve logosu için marka hakkı verilmez.
 
 LICENSES/Apache-2.0.txt yalnız yukarıdaki uyarlanan kısım için geçerlidir; deponun geri kalanı MIT lisanslıdır (LICENSE); uyarlanan tema kısmı Apache-2.0 olarak kalır.
+
+assets/vendor/three.min.js: three.js r187 (https://github.com/mrdoob/three.js, npm three@0.187.0),
+Copyright 2010-2026 three.js authors, MIT License - tam metin: assets/vendor/three.LICENSE. esbuild ile tek dosyaya paketlendi, kod değiştirilmedi.
